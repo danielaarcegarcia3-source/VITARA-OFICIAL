@@ -118,8 +118,14 @@
     if (current < 0) return;
     const nav = document.createElement('div'); nav.className = 'dna-story-nav';
     nav.innerHTML = `<button type="button" data-dna-prev>← Anterior</button><span>${String(current + 1).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}</span><button type="button" data-dna-next>Siguiente →</button>`;
-    nav.querySelector('[data-dna-prev]').addEventListener('click', () => targets[(current - 1 + targets.length) % targets.length].click());
-    nav.querySelector('[data-dna-next]').addEventListener('click', () => targets[(current + 1) % targets.length].click());
+    function move(offset, selector) {
+      const keepFocus = document.activeElement === nav.querySelector(selector);
+      targets[(current + offset + targets.length) % targets.length].click();
+      // La ficha se reconstruye; permite seguir recorriéndola también con teclado.
+      if (keepFocus) queueMicrotask(() => dnaPanel.querySelector(selector)?.focus({ preventScroll: true }));
+    }
+    nav.querySelector('[data-dna-prev]').addEventListener('click', () => move(-1, '[data-dna-prev]'));
+    nav.querySelector('[data-dna-next]').addEventListener('click', () => move(1, '[data-dna-next]'));
     dnaPanel.append(nav);
   }).observe(dnaPanel, { childList: true, attributes: true, attributeFilter: ['hidden'] });
 })();

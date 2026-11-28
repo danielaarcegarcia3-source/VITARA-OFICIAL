@@ -163,14 +163,16 @@
     panel.hidden = false;
     hero.classList.add("is-panel");
     $("#dna-panel-close")?.addEventListener("click", cerrarPanel);
-    // En pantallas estrechas, bajamos suavemente hasta el panel.
-    if (window.matchMedia("(max-width: 1180px)").matches) {
+    // En ampliación solo se desplaza la ficha, nunca el laboratorio completo.
+    if (!hero.querySelector(".dna-expanded") && window.matchMedia("(max-width: 1180px)").matches) {
       setTimeout(
-        () =>
+        () => {
+          if (hero.querySelector(".dna-expanded")) return;
           panel.scrollIntoView({
             block: "nearest",
             behavior: motionReduced() ? "instant" : "smooth",
-          }),
+          });
+        },
         60,
       );
     }
@@ -524,6 +526,7 @@
         controls.saveState();
         canvas.dataset.pose = pose;
       };
+      let framingContext = "", framingTimer = 0, framingPending = false;
       const ajustar = () => {
         const w = stage.clientWidth;
         const h = stage.clientHeight;
@@ -531,7 +534,23 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        state.reframe?.();
+        // Una ficha, una capa o un control pueden redimensionar el stage.
+        // Eso solo cambia la proyección: no debe borrar órbita, zoom ni pose.
+        // Reencuadramos al cambiar de pantalla/tamaño de ventana o de modo.
+        const context = `${innerWidth}:${innerHeight}:${!!stage.closest(".dna-expanded")}`;
+        if (context !== framingContext) {
+          framingContext = context;
+          framingPending = true;
+        }
+        // La salida de fullscreen nativo termina de cambiar el layout después
+        // de fullscreenchange. Esperar el tamaño definitivo, no el transitorio.
+        if (framingPending) {
+          clearTimeout(framingTimer);
+          framingTimer = setTimeout(() => {
+            framingPending = false;
+            state.reframe?.();
+          }, 120);
+        }
       };
       ajustar();
       state.resizeObserver = new ResizeObserver(ajustar);
@@ -693,7 +712,8 @@
     const stage = $("#dna-stage"),
       visual = $(".home-visual");
     let returnFocus = null,
-      previousOverflow = "";
+      previousOverflow = "",
+      ownsFullscreen = false;
     const tools = document.createElement("div");
     tools.className = "dna-lab-tools";
     tools.innerHTML =
@@ -717,6 +737,7 @@
       "<strong>Selecciona un número o toca un componente.</strong> Arrastra horizontal o verticalmente para girar. Usa + y − para acercarte. Los colores distinguen componentes, no medicamentos.";
     visual.before(hint);
     function expanded(on) {
+      if (visual.classList.contains("dna-expanded") === on) return;
       visual.classList.toggle("dna-expanded", on);
       tools
         .querySelector("#dna-fullscreen")
@@ -731,13 +752,13 @@
         visual.setAttribute("aria-modal", "true");
         visual.setAttribute("aria-label", "Laboratorio ADN ampliado");
         returnFocus = document.activeElement;
-        tools.querySelector("#dna-fullscreen").focus();
+        tools.querySelector("#dna-fullscreen").focus({ preventScroll: true });
       } else {
         document.body.style.overflow = previousOverflow;
         visual.removeAttribute("role");
         visual.removeAttribute("aria-modal");
         visual.removeAttribute("aria-label");
-        returnFocus?.focus();
+        returnFocus?.focus({ preventScroll: true });
       }
       window.dispatchEvent(new Event("resize"));
     }
@@ -745,7 +766,7 @@
       .querySelector("#dna-fullscreen")
       .addEventListener("click", async () => {
         if (visual.classList.contains("dna-expanded")) {
-          if (document.fullscreenElement)
+          if (document.fullscreenElement === visual)
             await document.exitFullscreen().catch(() => {});
           expanded(false);
         } else {
@@ -754,15 +775,16 @@
         }
       });
     document.addEventListener("fullscreenchange", () => {
-      if (
-        !document.fullscreenElement &&
-        visual.classList.contains("dna-expanded")
-      )
+      if (document.fullscreenElement === visual) {
+        ownsFullscreen = true;
+      } else if (ownsFullscreen) {
+        ownsFullscreen = false;
         expanded(false);
+      }
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && visual.classList.contains("dna-expanded")) {
-        if (document.fullscreenElement)
+        if (document.fullscreenElement === visual)
           document.exitFullscreen().catch(() => {});
         expanded(false);
       }
