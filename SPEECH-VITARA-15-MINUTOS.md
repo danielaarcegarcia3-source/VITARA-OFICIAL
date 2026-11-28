@@ -1,270 +1,291 @@
 # VITARA · Guion de exposición y demostración
 
-**Duración: 15:00, incluyendo clics, carga y participación de visitantes.**
-**Daniela Arce + Dharma Valle:** llevan la exposición y la demostración. **Zoe Cabrera:** 55 segundos. **Rafael Carbajal:** 45 segundos, Verification & Validation y documentación.
+**15:00 incluidos clics, pausas y participación.** Daniela Arce y Dharma Valle conducen. Zoe Cabrera: **55 s en tres relevos (15 + 25 + 15)**. Rafael Carbajal: **45 s en tres relevos (15 + 15 + 15)**. Son tiempos objetivo de ensayo, no una duración certificada de lectura.
 
-> Este documento está contrastado con la rúbrica adjunta (5 criterios, 0–4 cada uno, máximo 20), la consigna y el código de esta rama. El PDF «Documentación técnica Vitara» contiene funciones aspiracionales: no debe leerse como evidencia de implementación. La actualización técnica está en [DOCUMENTACION-DEMO-VIGENTE.md](DOCUMENTACION-DEMO-VIGENTE.md). No se ha certificado aquí el despliegue ni el acceso real con Google. Ensayar con cronómetro y ajustar silencios, no acelerar el discurso para rellenar.
+> Perú es el centro de la propuesta. La conversación avanza mediante preguntas y respuestas, sin reservar un bloque aislado para cada integrante. Las instrucciones entre corchetes no se pronuncian. La prueba principal es visitante → consulta → panel → respuesta → seguimiento. No se ha certificado aquí el despliegue ni OAuth real. Ver [DOCUMENTACION-DEMO-VIGENTE.md](DOCUMENTACION-DEMO-VIGENTE.md).
 
-## Dirección de la presentación
+## Escaleta y relevos
 
-- **Historia central:** pasar de una duda sobre un recurso a una consulta registrada, una respuesta identificable y su seguimiento. Mapas, estadísticas y 3D apoyan esa historia; no sustituyen la función principal.
-- **ODS principal: 3.** ODS 9 y 10 como vínculos complementarios. No enumerar tres ODS sin explicar qué aporta el sistema.
-- **Tono:** claro, firme y cercano. Nada de actuar como pacientes, prometer curaciones o gritar una frase al unísono. Daniela abre con una pausa breve y contacto visual; Dharma explica señalando una evidencia, no recitando ocho módulos.
-- **Manos:** quien no habla controla la pantalla. Zoe tiene una secuencia ensayada de tres acciones. Rafael no improvisa código ni terminales.
-- **Lectura:** las instrucciones entre corchetes no se pronuncian. Las fuentes al pie no se leen completas.
-- **Datos:** 38,1 % es un dato histórico nacional de T1-2025. El 92,9 % es el indicador del reporte regional incorporado, corte 31/10/2026, no stock actual de un medicamento. 25 territorios = **24 departamentos y Callao**. No decir «25 departamentos».
-
-## Escaleta exacta
-
-| Reloj | Voz principal | Qué sucede |
+| Reloj | Voces | Evidencia / propósito |
 |---|---|---|
-| 00:00–02:00 | Daniela ↔ Dharma | Apertura, dato, problema, beneficiarios y ODS |
-| 02:00–04:00 | Daniela ↔ Dharma | Propósito, experiencias y arquitectura web–servidor–panel |
-| 04:00–04:50 | Daniela | Acceso público y elección de experiencia |
-| 04:50–05:40 | Dharma | Buscador → preparación de consulta |
-| 05:40–06:30 | Daniela | Directorio nacional y diferencia entre referencia y confirmación |
-| 06:30–07:20 | Dharma | Tablero regional y una interacción, sin recitar todos los indicadores |
-| 07:20–08:15 | Zoe | Público y accesibilidad: adultos mayores + texto grande |
-| 08:15–09:00 | Dharma | Gestión: ejemplo semanal 4 → 10 → faltan 6 |
-| 09:00–10:00 | Daniela | Visitantes envían sus consultas y conservan códigos |
-| 10:00–11:00 | Dharma ↔ Daniela | Una consulta aparece en el panel, respuesta y seguimiento del visitante |
-| 11:00–11:45 | Rafael | Verification, Validation y documentación/evidencias |
-| 11:45–13:00 | Dharma | Resultados medidos, procesamiento, persistencia, seguridad y alternativa local |
-| 13:00–14:00 | Daniela | Beneficios esperados y qué mediríamos con usuarios |
-| 14:00–14:40 | Dharma | Límites y mejoras, sin promesas clínicas |
-| 14:40–15:00 | Daniela | Cierre |
+| 00:00–02:00 | Daniela ↔ Dharma | Chávez → INEI Perú → reflexión del equipo → problema y ODS 3 |
+| 02:00–03:00 | Daniela ↔ Dharma | HTML, CSS, JavaScript, Three.js; API Node, POST/GET y JSON |
+| 03:00–03:15 | Rafael | Verificación, validación y documentación |
+| 03:15–04:00 | Dharma ↔ Daniela | PostgreSQL / JSON local; permisos y SSE |
+| 04:00–04:25 | Daniela ↔ Dharma | Bienvenida, acceso visitante y Google sin fingir verificación |
+| 04:25–04:40 | Zoe | Experiencia elegida, no cargo verificado |
+| 04:40–05:40 | Daniela ↔ Dharma | Buscar → ficha → preparar consulta |
+| 05:40–06:30 | Daniela ↔ Dharma | Perú: 24 departamentos y Callao; fuente y fecha |
+| 06:30–07:20 | Dharma ↔ Daniela | La Libertad: reporte regional, no stock en vivo |
+| 07:20–07:45 | Zoe | Adultos mayores y texto grande, elección voluntaria |
+| 07:45–09:00 | Daniela ↔ Dharma | Gestión: 4 cajas, uso semanal 10, diferencia 6 |
+| 09:00–09:45 | Daniela ↔ Dharma | Visitantes envían una consulta de ensayo y guardan código |
+| 09:45–10:00 | Rafael | Comprobar registro real y contar resultados |
+| 10:00–11:00 | Dharma ↔ Daniela | Panel privado → respuesta de ensayo → seguimiento |
+| 11:00–12:00 | Daniela ↔ Dharma | Resultados reales, recarga y persistencia |
+| 12:00–12:15 | Rafael | Límite de la evidencia y validación pendiente |
+| 12:15–13:00 | Dharma ↔ Daniela | Alternativa local/LAN y base independiente |
+| 13:00–13:20 | Daniela ↔ Dharma | Beneficio esperado en Perú, no impacto inventado |
+| 13:20–13:35 | Zoe | Próxima prueba de comprensión y lectura |
+| 13:35–15:00 | Daniela ↔ Dharma | Límites, mejora responsable y cierre |
 
-Los espacios de la demo incluyen acciones y esperas. No se debe hablar encima de todos los clics. Daniela y Dharma pueden repartirse las respuestas posteriores; Zoe y Rafael deben poder explicar su propio tramo.
+**Interpretación:** respuestas naturales a la última idea, no preguntas de examen ni nombres anunciados en cada relevo. Quien no habla maneja la pantalla. Las esperas son parte del tiempo; no rellenarlas leyendo más funciones. Si falta tiempo, reducir mapa/3D, nunca el circuito de consulta. Ensayar 14:30 para dejar 30 s de margen.
 
 ---
 
-# 1 · Problemática y propósito · 00:00–02:00
+# 1 · Del Perú al propósito · 00:00–02:00
 
-### Daniela · 00:00–01:20
-
+**Daniela:**
 > «La preocupación máxima del hombre debe ser el hombre mismo».
 >
-> Lo expresó el doctor Ignacio Chávez. Y, sin embargo, según la Organización Mundial de la Salud, en 2023 unos **4600 millones de personas no estaban totalmente cubiertas por los servicios de salud esenciales**.
->
-> [Pausa breve. Mirar al jurado.]
->
+> Lo expresó el doctor Ignacio Chávez. Si ponemos a la persona en el centro, también tenemos que mirar lo que ocurre en nuestro país.
+
+**Dharma:**
+> En el Perú, el INEI informó que, entre enero y marzo de 2025, el **38,1 % de las personas con algún problema de salud acudió a un establecimiento en busca de atención**. No significa que el resto no recibiera ningún tipo de atención; sí nos invita a preguntarnos cómo acompañamos a quien necesita orientarse.
+
+**Daniela:**
 > De poco sirve que existan respuestas, si quienes las necesitan no pueden encontrarlas; de poco sirve que existan recursos, si no logramos hacerlos llegar. Porque el verdadero valor de la salud no está únicamente en lo que tenemos, sino en que nadie quede desconectado de aquello que necesita.
->
-> Esa reflexión es el punto de partida de VITARA: conectar información confiable con una forma concreta de consultar y dar seguimiento.
 
-**Fuentes de apertura:** la frase es un extracto de palabras de Ignacio Chávez citadas en «Humanismo y medicina» por Ruy Pérez Tamayo, publicado por la Academia Mexicana de Ciencias. La reflexión que comienza «De poco sirve» es del equipo, no de Chávez. [2](https://comunicacion.amc.edu.mx/wordpress2019/comunicados/humanismo-y-medicina)
+**Dharma:**
+> Esa es nuestra reflexión. Pero una página no puede resolver por sí sola las distancias, el abastecimiento o la falta de personal. ¿Qué parte sí podemos trabajar?
 
-El dato de 4600 millones corresponde a **cobertura incompleta de servicios esenciales en 2023**, según la ficha de la OMS publicada el 05/12/2025; no significa ausencia absoluta de atención ni es una cifra nacional del Perú. No sustituirlo por «4600 millones nunca reciben atención». [1](https://www.who.int/es/news-room/fact-sheets/detail/universal-health-coverage-(uhc))
+**Daniela:**
+> La conexión entre encontrar información, formular una necesidad y saber qué respuesta recibió. De ahí nace VITARA, una propuesta centrada en ciudadanía, personal de salud y gestión en el Perú.
 
-### Dharma · 01:20–02:00
+**Dharma:**
+> Nuestro vínculo principal es el **ODS 3, Salud y bienestar**. La infraestructura digital y el acceso comprensible a la información también se relacionan con los ODS 9 y 10. Ahora mostraremos qué construimos, sin confundir una propuesta con resultados que todavía no hemos medido.
 
-> En el Perú, el INEI informó que, en el primer trimestre de 2025, el **38,1 % de las personas con algún problema de salud acudió a un establecimiento en busca de atención**. No significa que el resto no recibiera ningún tipo de atención.
->
-> Nuestra propuesta se centra en personas y familias, personal de salud y gestores. Se vincula principalmente con el **ODS 3, Salud y bienestar**; y, de forma complementaria, con el ODS 9, por la infraestructura digital, y el ODS 10, por la accesibilidad de la información.
+**Fuentes de apertura:** Ignacio Chávez, citado por Ruy Pérez Tamayo en «Humanismo y medicina», Academia Mexicana de Ciencias: https://comunicacion.amc.edu.mx/wordpress2019/comunicados/humanismo-y-medicina. La reflexión «De poco sirve…» es del equipo, no de Chávez. INEI/ENAHO, T1-2025: https://www.gob.pe/institucion/inei/noticias/1192559-38-1-de-la-poblacion-con-algun-problema-de-salud-acudio-a-un-establecimiento-en-busca-de-atencion. El indicador incluye farmacias y boticas; no convertir el 61,9 % en personas sin ninguna atención ni atribuir el dato a una causa única. Es una referencia histórica, no una medición de noviembre de 2026.
 
-**Fuente:** INEI, ENAHO, enero–marzo 2025, noticia de junio de 2025. El indicador incluye lugares de consulta como farmacias o boticas; no presentarlo como «solo hospitales». No convertir 61,9 % en personas sin ningún tipo de atención ni atribuirlo a una causa específica sin otra evidencia. https://www.gob.pe/institucion/inei/noticias/1192559-38-1-de-la-poblacion-con-algun-problema-de-salud-acudio-a-un-establecimiento-en-busca-de-atencion
+# 2 · Cómo lo construimos · 02:00–04:00
 
----
+[Mostrar Inicio y un esquema breve. No abrir terminal ni credenciales.]
 
-# 2 · Solución y arquitectura · 02:00–04:00
+**Daniela:**
+> ¿Cómo pasamos de esa idea a algo que funciona? Con dos espacios: el portal del visitante y un panel privado del operador.
 
-### Dharma · 02:00–03:00
+**Dharma:**
+> En el **frontend** usamos **HTML** para estructurar, **CSS** para el diseño adaptable y **JavaScript** para búsquedas, formularios e interacciones. **Three.js** permite manipular los modelos 3D educativos.
 
-[Mostrar Inicio, sin recorrer todo el menú.]
+**Daniela:**
+> Pero el formulario no se queda solo en la pantalla.
 
-> VITARA tiene dos espacios conectados: el portal del visitante y un panel privado para el operador.
->
-> En el **frontend**, lo que ve el usuario, usamos **HTML** para estructurar el contenido, **CSS** para el diseño adaptable y **JavaScript** para las interacciones. La biblioteca **Three.js** permite representar y manipular los modelos 3D.
->
-> El usuario elige Ciudadanía, Personal de salud o Gestión. Esa selección prioriza el contenido, pero no otorga permisos administrativos. También puede elegir el público al que dirige la orientación, sin compartir una fecha de nacimiento.
->
-> El objetivo no es solo mostrar información: es convertir una necesidad en una consulta con seguimiento.
+**Dharma:**
+> Exacto. El **backend**, con **Node.js**, recibe y valida los datos. Nos comunicamos mediante una **API**: **POST** envía una consulta y **GET** recupera su estado. La información viaja en formato **JSON**.
 
-### Daniela · 03:00–04:00
+**Daniela:**
+> Y que se vea bien no basta para decir que funciona. ¿Cómo distinguimos eso?
 
-[Mostrar un esquema sencillo; no abrir código.]
+**Rafael · 03:00–03:15:**
+> Con verificación: comprobar que el sistema hace lo previsto. Y con validación: comprobar si ayuda a las personas. La documentación separa lo implementado de lo pendiente; no son lo mismo.
 
-```text
-Visitante → interfaz web → API de Node.js → almacenamiento privado
-                                  ↓
-                           aviso de cambio SSE
-                                  ↓
-                         panel del operador
-                                  ↓
-                 respuesta → consulta con código privado
-```
+**Dharma:**
+> Esa separación también está en el almacenamiento. La modalidad pública configurada usa **PostgreSQL**; la alternativa local puede guardar archivos JSON privados. Son instalaciones distintas, no bases sincronizadas.
 
-> En el **backend**, usamos **Node.js**, que ejecuta JavaScript en el servidor. Allí se validan los datos y se controlan los permisos.
->
-> El navegador se comunica con ese servidor mediante una **API**: rutas que reciben solicitudes y devuelven resultados. Por ejemplo, **POST** envía una nueva consulta y **GET** permite recuperar su estado. Los datos viajan en formato **JSON**.
->
-> Para guardar los registros, la modalidad pública configurada utiliza **PostgreSQL**, una base de datos relacional. La alternativa local puede usar archivos JSON privados; no son dos bases sincronizadas.
->
-> Finalmente, **SSE**, eventos enviados por el servidor, avisa al panel cuando hay cambios. El panel consulta los detalles con autorización, sin publicar el contenido privado en el canal general.
->
-> Veamos ese circuito funcionando.
+**Daniela:**
+> ¿Y cómo se entera el operador de una consulta nueva?
 
-**Antes de decir «usamos PostgreSQL»:** comprobar el modo de almacenamiento del despliegue. En Render el servidor exige `DATABASE_URL`; no mostrarla. No decir que JSON y PostgreSQL se sincronizan entre sí. El esquema describe el flujo lógico, no una integración con MINSA.
+**Dharma:**
+> Con **SSE**, eventos enviados por el servidor para avisar que hubo cambios. El panel autorizado pide después los detalles. No difundimos el texto privado de las consultas en ese aviso general.
 
----
+**Daniela:**
+> Entonces vamos a seguir una necesidad desde el portal hasta su respuesta.
 
-# 3 · Demostración · 04:00–11:00
+**Control técnico:** confirmar PostgreSQL antes de describir el despliegue. En Render se exige `DATABASE_URL`; nunca mostrarla. Google verifica identidad, no cargo; Gestión no da acceso al panel. No presentar Three.js como autoría propia de los modelos.
 
-## 04:00–04:50 · Daniela · Acceso
+# 3 · Demo conversada · 04:00–11:00
 
-[Proyectar el portal público. El enlace/QR ya debe estar disponible según lo que autorice la organización.]
+## 04:00–04:40 · Acceso con decisión de la persona
 
-> Este es el acceso público. Google puede verificar nombre y correo cuando la integración está configurada; la experiencia la elige la persona, no Google.
->
-> Para participar hoy no pedimos cuentas personales: pueden entrar sin conectar una cuenta. Elijan Ciudadanía y no escriban DNI, diagnósticos ni datos de pacientes. En un momento les pediremos una consulta de ensayo con un alias de equipo.
+[Portal público y enlace/QR autorizados. Dejar ver la bienvenida; se puede saltar con su botón. Entrar sin cuenta.]
 
-[Entrar sin cuenta. Elegir experiencia; señalar el título y un componente del ADN durante **máximo 8 segundos**.]
+**Daniela:**
+> Esta es la bienvenida de VITARA. Podemos verla o saltarla. Para participar no necesitamos pedirles una cuenta personal.
 
-**Si Google está probado antes del turno:** mostrar como máximo una cuenta del equipo, con consentimiento y sin proyectar innecesariamente su correo. **Si no está probado:** decir «El módulo de Google está implementado, pero esta integración externa no forma parte de la evidencia validada de hoy». No iniciar un flujo incierto delante del jurado. Nunca fingir verificación con un correo escrito.
+**Dharma:**
+> Google puede verificar nombre y correo si está configurado. Hoy podemos explorar sin conectarlo. ¿Y la experiencia de uso?
 
-## 04:50–05:40 · Dharma · Buscar y actuar
+**Zoe · 04:25–04:40:**
+> La elige la persona: Ciudadanía, Personal de salud o Gestión. Esa elección cambia las prioridades de la pantalla; no verifica un cargo ni concede permisos de administrador.
 
-[Buscar un recurso disponible en el catálogo de la versión desplegada. Ensayar el término antes. Mostrar una ficha y preparar una consulta.]
+## 04:40–05:40 · De buscar a preparar una consulta
 
-> Una búsqueda reúne referencias que antes estaban dispersas. Aquí distinguimos el nombre y la presentación del recurso de su disponibilidad actual.
->
-> Desde la ficha podemos preparar una consulta. Todavía no hemos enviado nada: revisamos recurso, sede, cantidad y pregunta. El código se genera únicamente cuando el servidor acepta el envío. Si falla, el sistema no inventa un resultado.
+[Elegir Ciudadanía. Señalar un componente del ADN como máximo 8 s. Buscar un recurso del catálogo ensayado; abrir ficha y preparar consulta.]
 
-[No enviar aún este borrador si se reservará para el ejemplo logístico. No recomendar consumir un medicamento ni comparar dosis.]
+**Daniela:**
+> Empezamos en Ciudadanía. La parte visual ayuda a explorar, pero la tarea principal es encontrar una referencia y saber qué podemos hacer con ella.
 
-## 05:40–06:30 · Daniela · Territorio con límites
+**Dharma:**
+> Buscamos un recurso. La ficha muestra información registrada; eso no confirma que hoy exista stock en una sede.
 
-[Abrir Mapas. Seleccionar **un** departamento; mostrar fuente/fecha de una referencia documental. Cambiar a La Libertad si queda tiempo.]
+**Daniela:**
+> Entonces, si necesito verificarlo, ¿el buscador ya está enviando mi pregunta?
 
-> El mapa representa los 24 departamentos y el Callao. Permite explorar referencias documentadas; no demuestra que exista un servicio confirmado en cada punto ni que todos los territorios tengan el mismo nivel de detalle.
->
-> Ampliamos el directorio con 45 referencias documentales MINSA, además de la base regional. Cada ficha debe interpretarse con su fuente y fecha. Encontrar una dirección no es obtener una cita ni confirmar existencias: esa diferencia es parte de nuestra transparencia.
+**Dharma:**
+> No. Primero prepara una consulta. Revisamos recurso, cantidad, unidad, sede y pregunta; solo se envía al confirmar. El código aparece cuando el servidor acepta el registro. Si hay un error, no simulamos un envío exitoso.
 
-## 06:30–07:20 · Dharma · Reporte regional
+**Daniela:**
+> Esa diferencia es importante: encontrar información no es recibir una reserva.
 
-[Abrir Tablero SISMED. Seleccionar un indicador y comparar dos redes o dos meses, **no ambos** si consume tiempo.]
+[Dejar el borrador sin enviar; no recomendar medicamentos ni dosis. Si Google no se probó, decir «La integración externa no forma parte de la evidencia validada de hoy». Nunca introducir un Gmail ficticio para fingir verificación.]
 
-> Aquí sí profundizamos en una región: el reporte incorporado de La Libertad comprende 339 IPRESS y muestra un indicador regional de disponibilidad de **92,9 %**, con corte al **31 de octubre de 2026**.
->
-> No es stock en vivo ni significa que un producto esté disponible en todas las sedes. Al comparar, observamos diferencias en puntos porcentuales. Y distinguimos las 339 del reporte de la muestra local de 25 fichas: no mostramos una muestra como si fuera todo el universo.
+## 05:40–06:30 · Perú y territorio
 
-**Fuente de estas cifras:** reporte y datos incluidos en la app, `datos-reales-peru.js` y la sección Fuentes. Antes de exponer, abrir el documento regional primario conservado por el equipo y comprobar el corte; no describir el archivo JavaScript como una auditoría oficial independiente.
+[Abrir Mapa, una referencia con fuente/fecha. No recorrer todo el país.]
 
-## 07:20–08:15 · Zoe · Una tarea breve, visible y ensayada
+**Daniela:**
+> ¿Por qué incorporar un mapa del Perú y no quedarnos en una lista?
 
-[Quien controla la pantalla abre Comunidad / Bienestar y accesibilidad. Zoe pulsa **Adultos mayores**, activa **Tamaño de texto grande**, y lo desactiva al terminar si el siguiente bloque lo necesita.]
+**Dharma:**
+> Porque el territorio importa. Mostramos los **24 departamentos y el Callao**, con referencias documentales para explorar. No implica cobertura confirmada en cada punto ni el mismo detalle en todos los lugares.
 
-> La misma información no se presenta igual para todas las personas. Aquí podemos elegir orientación para niñas y niños con acompañamiento, jóvenes, adultos y adultos mayores.
->
-> Por ejemplo, para adultos mayores destacamos los canales de orientación, el acompañamiento y la lectura ampliable. Al activar texto grande, el cambio se ve en la interfaz. La preferencia queda en este dispositivo; no necesitamos pedir una edad exacta ni deducirla de Google.
->
-> La selección también se puede cambiar desde el inicio, sin volver a registrarse.
->
-> Esto facilita la lectura, pero no sustituye una evaluación profesional ni constituye una certificación de accesibilidad.
+**Daniela:**
+> Aquí revisamos fuente y fecha. Una dirección puede orientar, pero no equivale a una cita ni a disponibilidad confirmada. Esa es la diferencia entre mostrar un dato y prometer una atención.
 
-**Tarjeta de Zoe:** «público → adultos mayores → texto grande → preferencia local». No hablar de arquitectura ni medicamentos. Objetivo: 55 s, incluidos los clics; nunca más de 1 min.
+## 06:30–07:20 · Profundizar sin exagerar
 
-## 08:15–09:00 · Dharma · Gestión y plan semanal simple
+[Abrir Tablero SISMED; comparar solo dos redes o dos meses.]
 
-[Volver a Inicio. Cambiar experiencia a Gestión. El plan semanal aparece solo aquí. Introducir **Guantes de examen / Cajas / Tengo 4 / Usaré 10**. Pulsar «Ver si alcanza».]
+**Dharma:**
+> En La Libertad podemos profundizar con el reporte incorporado: comprende **339 IPRESS** y registra un indicador regional de disponibilidad de **92,9 %**, con corte al **31 de octubre de 2026**.
 
-> Esta herramienta aparece solo en Gestión. El cálculo es sencillo: tengo cuatro cajas y preveo usar diez en siete días; faltarían seis.
->
-> Son datos de ensayo, no stock consultado a un hospital. Al preparar la consulta se conservan cantidad y unidad. Después revisamos la sede y confirmamos el envío.
->
-> No estamos comprando ni reservando materiales: registramos una necesidad para que el operador la responda.
+**Daniela:**
+> ¿Eso significa que cualquier medicamento está disponible en todas esas sedes?
 
-[Mostrar la preparación; no describirla como una optimización de cadena de suministro. Si sobra tiempo, enviar este caso como una consulta del equipo y anotar su código.]
+**Dharma:**
+> No. Es un indicador agregado del reporte, no inventario en vivo por producto. Tampoco confundimos esas 339 IPRESS con la muestra local de fichas del directorio.
 
-## 09:00–10:00 · Daniela · Interacciones de visitantes
+**Daniela:**
+> Por eso mostramos el alcance y el corte: un porcentaje sin contexto puede dar una seguridad que el dato no permite.
 
-[Los visitantes pueden tener el formulario preparado desde el principio. Dar una instrucción por vez.]
+**Comprobación obligatoria:** estas cifras provienen del reporte incorporado y `datos-reales-peru.js`. Abrir el documento regional primario conservado por el equipo antes de exponer; no presentar el archivo JS como auditoría independiente. Si no se puede comprobar el corte, omitir las cifras y enseñar solo la lectura de fuente/fecha.
 
-> Ahora les toca. Por equipo, envíen **una** consulta de ensayo: recurso «Guantes de examen — ensayo», cantidad dos, unidad cajas y un alias como «Mesa A». No agreguen nombres personales ni información médica.
->
-> Al enviar, conserven el código privado. Eso nos permitirá comprobar dos cosas: que su acción llegó al mismo servidor que consulta el panel y que después pueden recuperar su respuesta.
+## 07:20–07:45 · Una elección visible
 
-[Esperar hasta 20–25 s. Dharma abre el panel privado en la segunda ventana **ya autenticada**, nunca escribe contraseñas en proyección. Contar consultas nuevas por diferencia respecto al inicio.]
+[Zoe abre Comunidad, selecciona Adultos mayores y activa texto grande.]
 
-> Vamos a informar lo que efectivamente haya ocurrido: número de consultas nuevas y equipos que lograron completarlas. Una conexión abierta no equivale por sí sola a una persona.
+**Zoe · 25 s:**
+> También importa cómo leemos esa información. Aquí elijo Adultos mayores y activo texto grande. La preferencia queda en este dispositivo; no necesitamos pedir una edad exacta ni deducirla de Google. Puedo cambiar el público desde Inicio. Es una ayuda de lectura, no una certificación de accesibilidad.
 
-**No decir «los siete ya participaron» antes de contarlos.** Si hay menos de siete equipos disponibles, comunicar el número real y el condicionamiento de la organización. El requisito de siete dispositivos físicos no se acredita con siete pestañas de una laptop.
+## 07:45–09:00 · Gestión: una necesidad sencilla
 
-## 10:00–11:00 · Dharma ↔ Daniela · Cerrar el circuito
+**Daniela:**
+> Ya vimos la consulta de una persona. ¿Qué cambia para quien organiza recursos?
 
-### Dharma
+[Cambiar a Gestión; plan semanal solo aquí. Introducir Guantes de examen / Cajas / Tengo 4 / Usaré 10. Pulsar Ver si alcanza.]
 
-[Encontrar el código de un visitante en el panel y abrir Responder.]
+**Dharma:**
+> Aparece este plan de siete días. Tengo cuatro cajas y preveo usar diez: faltarían seis. Es una diferencia sencilla que ayuda a formular la necesidad.
 
-> Esta consulta acaba de llegar. La administración necesita una sesión independiente: elegir Gestión en el portal no permite entrar aquí.
->
-> Responderemos: **«Ensayo recibido por el operador de VITARA. No confirma existencias; consulta con la sede antes de desplazarte»**. Marcamos Respondida porque publicamos una respuesta, no porque hayamos entregado el recurso.
+**Daniela:**
+> ¿El sistema consultó el inventario de un hospital para calcularlo?
 
-[Guardar. No marcar disponibilidad sin verificarla.]
+**Dharma:**
+> No. Son valores que ingresamos nosotros, de ensayo. Al preparar la consulta se conservan cantidad y unidad; todavía tenemos que revisar la sede y confirmar el envío.
 
-### Daniela
+**Daniela:**
+> Entonces no estamos comprando ni reservando. Estamos dejando una necesidad clara para que el operador pueda responderla.
 
-[El visitante seleccionado consulta con su código; proyectar un navegador visitante, no la pantalla con datos privados del panel.]
+[Mostrar borrador y diferencia 6. No llamarlo optimización de cadena de suministro. Si se envía el caso del equipo, guardar su código y distinguirlo de los registros de visitantes.]
 
-> Con el mismo código recuperamos la respuesta. Este es el recorrido que queríamos demostrar: una necesidad registrada, una respuesta del operador y un seguimiento consultable. No es una cita médica ni una entrega garantizada.
+## 09:00–10:00 · Ahora participa el público
 
----
+**Daniela:**
+> Ahora les toca. Por equipo, envíen una consulta: recurso «Guantes de examen — ensayo», cantidad dos, unidad cajas y alias «Mesa A» o «Mesa B». No escriban DNI, diagnósticos ni datos personales.
 
-# 4 · Panel, resultados y presentación técnica · 11:00–13:00
+**Dharma:**
+> Conserven el código privado. Vamos a comprobar que la consulta llegó al servidor y después recuperar su respuesta. Seleccionar una sede no significa que estemos contactándola automáticamente.
 
-## Rafael · 11:00–11:45 · Verification & Validation y documentación
+[Esperar 20–25 s. Panel privado ya autenticado en segunda ventana; no proyectar contraseñas. Anotar diferencia de registros antes/después.]
 
-[Mostrar una sola evidencia guardada de pruebas de la versión final y la tabla de documentación, no ejecutar una suite de ocho minutos. Sustituir la cifra por el resultado final real si se desea mencionarla.]
+**Rafael · 09:45–10:00:**
+> Aquí verificamos un resultado concreto: envío aceptado, registro en el panel y recuperación con código. Contamos consultas nuevas y equipos que completaron la tarea; siete pestañas no equivalen a siete dispositivos.
 
-> Distinguimos dos preguntas. **Verification:** ¿construimos correctamente el sistema? Usamos Playwright para automatizar recorridos del navegador y pruebas del servidor para revisar permisos y persistencia.
->
-> **Validation:** ¿es útil para sus usuarios? Hoy demostramos un flujo funcional; falta evaluarlo con beneficiarios reales.
->
-> La documentación corresponde a esta versión y registra fuentes, arquitectura, pruebas y límites. No confundimos clientes automatizados con dispositivos físicos ni una respuesta con atención recibida. Presentamos evidencia de lo comprobado, no promesas.
+## 10:00–11:00 · La respuesta cierra el circuito
 
-**Tarjeta de Rafael:** «Verification = construir bien; Validation = utilidad real; evidencia de esta versión; límites». Unas 80 palabras, objetivo 45 s. No necesita memorizar los nombres de todos los archivos.
+[Abrir la consulta de un visitante que autorice proyectarla.]
 
-## Dharma · 11:45–13:00 · Resultado y continuidad
+**Dharma:**
+> Esta consulta llegó al panel. Para entrar aquí usamos una sesión independiente: elegir Gestión no concede este acceso.
 
-[Mostrar los incrementos reales de solicitudes/estados del panel. Mantener correo/lista de perfiles privados fuera de la proyección.]
+**Daniela:**
+> ¿Qué vamos a responder sin prometer algo que no verificamos?
 
-> En esta demostración recibimos **[N] consultas nuevas** y publicamos **[R] respuestas**. Son resultados del ensayo, no pacientes atendidos.
->
-> El servidor valida lo recibido, limita peticiones y conserva los registros. La publicación utiliza PostgreSQL cuando está configurada; localmente, sin esa conexión, usamos JSON privado. No son dos bases sincronizadas.
->
-> SSE avisa de cambios sin transmitir el contenido privado de las consultas. El panel recupera los detalles con autorización. No pedimos DNI, diagnósticos ni historias clínicas; los códigos deben guardarse como una llave de consulta.
->
-> Si falla Internet, tenemos una instalación Node preparada en la red local: comparte el portal y las funciones principales entre equipos de esa red. Google y los enlaces externos sí necesitan Internet. Esa alternativa usa sus propios datos y no recupera automáticamente los de la nube.
+**Dharma:**
+> «Ensayo recibido por el operador de VITARA. No confirma existencias; consulta con la sede antes de desplazarte».
 
-**Acción de continuidad:** mostrar en una ventana local el portal y su panel con el mismo código local; 10–15 s. Para demostrar realmente caída de WAN, hacerlo manteniendo activa la LAN y con datos locales, según el protocolo de abajo. Si no se hizo ensayo físico, decir «alternativa preparada, pendiente de validación en esta red», no «funciona offline en cualquier equipo».
+[Publicar respuesta. El visitante consulta con su código. No difundir todos los códigos.]
 
----
+**Daniela:**
+> Ahora recuperamos esa respuesta desde el lado del visitante. Respondida significa que se publicó una nota; no que se haya entregado un recurso.
 
-# 5 · Impacto, límites y cierre · 13:00–15:00
+**Dharma:**
+> Ese es el circuito completo: una necesidad registrada, una respuesta identificable y una forma de volver a consultarla. No afirmamos que haya llegado a un hospital o al MINSA.
 
-## Daniela · 13:00–14:00
+# 4 · Qué demostramos y qué falta · 11:00–13:00
 
-> El valor de VITARA no está en acumular pantallas. Está en reducir la incertidumbre entre encontrar un dato y saber cómo actuar con él.
->
-> Para ciudadanía, reúne búsqueda, directorio, orientación y consultas con seguimiento. Para el personal de salud, organiza recursos y preguntas sin incluir información clínica. Para gestión, permite comparar el reporte regional y preparar una necesidad semanal con cantidad y unidad.
->
-> El impacto es **esperado**, no una reducción de viajes o tiempos que ya hayamos medido. Para validarlo evaluaríamos con usuarios si encuentran la fuente correcta, si completan una consulta sin ayuda y si comprenden la respuesta. También mediríamos errores y tiempo de tarea, sin exponer datos personales.
->
-> La demostración de hoy evidencia el circuito digital. El siguiente paso es comprobar su utilidad fuera del aula con quienes realmente enfrentan esas barreras.
+[Completar con resultados reales; si falló algo, declararlo y usar la contingencia.]
 
-## Dharma · 14:00–14:40
+**Daniela:**
+> ¿Qué podemos afirmar después de esta prueba?
 
-> Nuestros límites son claros: **no diagnosticamos, no prescribimos y no garantizamos stock, citas ni atención**. El operador del portal no representa automáticamente a un hospital o al MINSA. Los modelos son educativos y las estadísticas tienen un territorio y una fecha de corte.
->
-> Queremos mejorar la actualización de fuentes, probar accesibilidad con distintos usuarios y, solo con acuerdos y autorización, integrar sistemas oficiales. Lo que hoy no está conectado, no lo presentaremos como conectado.
+**Dharma:**
+> Recibimos **[N] consultas nuevas** y publicamos **[R] respuestas**. **[E] equipos físicos** completaron el recorrido. Si un envío falló, no lo contamos como éxito.
 
-## Daniela · 14:40–15:00
+**Daniela:**
+> Podemos recargar y recuperar esta consulta con su código. Eso muestra persistencia en esta instalación, no una sincronización entre todas las versiones de VITARA.
 
-> No prometemos que un recurso aparecerá donde hace falta. Hacemos visible una necesidad y permitimos seguir su respuesta.
->
-> Eso es VITARA: información con fuente, seguimiento y límites claros.
->
-> **La salud conecta. VITARA transforma.** Gracias.
+[Recargar y recuperar una consulta de ensayo consentida.]
+
+**Dharma:**
+> Y mantenemos separadas identidad, experiencia de uso y administración. La persona decide si conecta Google; el operador necesita autorización propia. Tampoco pedimos datos clínicos para esta demostración.
+
+**Daniela:**
+> Con eso comprobamos el recorrido técnico. ¿Ya podemos decir que mejoramos el acceso a la salud?
+
+**Rafael · 12:00–12:15:**
+> Todavía no. Las pruebas técnicas no reemplazan la validación con beneficiarios. Falta observar tareas con personas reales, registrar errores y contrastar si entienden la información. La documentación debe conservar esa diferencia.
+
+**Dharma:**
+> También preparamos una alternativa local. Puede funcionar sin Internet si el servidor está activo y los equipos comparten una red local preparada.
+
+**Daniela:**
+> Pero es otra base. No recupera automáticamente los registros de la nube; y dos ventanas de una laptop no prueban el acceso de siete equipos por LAN.
+
+**Dharma:**
+> Si hoy esa red no se probó, lo declaramos pendiente. La alternativa se demuestra con las condiciones reales, no solo con la palabra «offline».
+
+# 5 · Beneficio esperado y cierre · 13:00–15:00
+
+**Daniela:**
+> Volvamos al Perú. No prometemos resolver todas las barreras del sistema de salud. Proponemos reducir una desconexión concreta: información dispersa, una pregunta sin registro y una respuesta difícil de recuperar.
+
+**Dharma:**
+> El beneficio esperado necesita medirse. ¿Qué observaríamos primero?
+
+**Zoe · 13:20–13:35:**
+> Si una persona encuentra la orientación y entiende el siguiente paso. Probaríamos lectura y texto grande con usuarios reales, sin confundir activar una opción con demostrar que ya es accesible para todos.
+
+**Daniela:**
+> También mediríamos cuántas personas completan el envío, cuánto tardan y cuántas recuperan la respuesta. Esas medidas sí corresponden a lo que construimos; no equivalen a vidas salvadas ni a atención médica garantizada.
+
+**Dharma:**
+> VITARA no diagnostica, no prescribe, no reserva medicamentos ni garantiza stock o citas. Las consultas llegan al operador de esta instalación, no automáticamente a establecimientos o autoridades.
+
+**Daniela:**
+> El siguiente paso es validar con usuarios y personal de salud, corregir barreras y mantener fuentes actualizadas. Si buscamos una integración institucional, necesitamos acuerdos, permisos y datos verificables.
+
+**Dharma:**
+> También revisar las condiciones de alojamiento y los planes gratuitos antes de cada despliegue. Una herramienta responsable reconoce sus límites técnicos y operativos.
+
+**Daniela:**
+> Porque poner a la persona en el centro no es solo una frase de apertura: es procurar que entienda qué encontró, qué puede preguntar y qué respuesta recibió.
+
+**Dharma:**
+> Información con fuente, necesidades con seguimiento y límites claros.
+
+**Daniela · últimos 10–15 s:**
+> Ese es el aporte que queremos construir desde el Perú. Somos VITARA. La salud conecta. VITARA transforma.
 
 ---
 
@@ -325,7 +346,7 @@ No exportar el listado de perfiles para mostrarlo al jurado. Si se usa un respal
 | 2. Pertinencia e innovación | Dato con límites → consulta trazable; plan semanal solo para Gestión; personalización por experiencia/público | Presentar una galería 3D como la solución logística o una resta como optimizador |
 | 3. Funcionamiento tecnológico | Solicitudes reales de visitantes, mismo servidor/panel, respuesta y recuperación; almacenamiento y alternativa local | Capturas preparadas haciéndolas pasar por acciones en vivo, SSE = personas, cloud = local |
 | 4. Diseño, UX y accesibilidad | Selección de experiencia/público, simplificación semanal, foco visible, texto ampliable, menú progresivo | Afirmar cumplimiento WCAG o accesibilidad universal sin evaluación |
-| 5. Comunicación y equipo | Cuatro intervenciones, relevos claros, dominio del circuito y respuestas transparentes | Rafael/Zoe solo saludando; memorizar funciones que no pueden demostrar |
+| 5. Comunicación y equipo | Cuatro voces repartidas, relevos claros, dominio del circuito y respuestas transparentes | Rafael/Zoe solo saludando; memorizar funciones que no pueden demostrar |
 
 Rúbrica no otorga puntos automáticamente por cantidad de pruebas o pantallas. La solidez está en justificar decisiones y enseñar evidencia pertinente.
 
@@ -363,7 +384,6 @@ No llamar a HTML/CSS «los tres lenguajes de programación» junto a JavaScript,
 ## Fuentes y lectura de respaldo
 
 1. Ignacio Chávez, citado por Ruy Pérez Tamayo en «Humanismo y medicina», Academia Mexicana de Ciencias: https://comunicacion.amc.edu.mx/wordpress2019/comunicados/humanismo-y-medicina
-2. OMS, «Cobertura universal de salud», 05/12/2025; dato de 2023 de 4600 millones sin cobertura completa de servicios esenciales: https://www.who.int/es/news-room/fact-sheets/detail/universal-health-coverage-(uhc)
 2. INEI, «38,1% de la población con algún problema de salud acudió a un establecimiento en busca de atención», T1-2025: https://www.gob.pe/institucion/inei/noticias/1192559-38-1-de-la-poblacion-con-algun-problema-de-salud-acudio-a-un-establecimiento-en-busca-de-atencion
 3. «Rubrica_para_Code_Battle (1).pdf», 1 página, entregado por el equipo: cinco criterios, máximo 20 puntos por jurado.
 4. «Consigna Oficial Code Battle — Concurso final 2026», entregada por el equipo: demostración pública/local, privacidad, costo cero, pruebas y exposición de cuatro integrantes.

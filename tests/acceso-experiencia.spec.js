@@ -31,10 +31,12 @@ test('Google autocompleta sin inferir el cargo y conserva la experiencia elegida
   await expect(page.locator('#access-name')).toHaveValue('Usuario Google');
   await expect(page.locator('#access-email')).toHaveValue('fixture@gmail.com');
   await expect(page.locator('#access-role')).toHaveValue('POSTA');
+  await expect(page.locator('#splash')).toBeVisible();
+  await page.locator('#splash-skip').click();
   await page.locator('#access-form [type=submit]').click();
   await expect(page.locator('#guided-role')).toHaveValue('POSTA');
   expect(await page.evaluate(()=>sessionStorage.getItem('vitara.access.role'))).toBeNull();
   await page.setViewportSize({width:390,height:844});
-  await page.reload();await expect(page.locator('#access-role')).toBeVisible();
+  await page.reload();await page.locator('#splash-skip').click();await expect(page.locator('#access-role')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
