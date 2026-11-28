@@ -1,3 +1,15 @@
+## 2026-11-27 · Guion reordenado por el recorrido real y la consigna
+
+Revisión solo editorial solicitada por Daniela: acceso e Inicio antes de arquitectura; luego las tres áreas reales y sus nueve subdivisiones, gestión personal y caso de envío, panel administrativo al final y recuperación del usuario. Se reduce ping-pong a relevos por bloques. Daniela conserva demo/código, Dharma problema/ODS/utilidad. Las seis intervenciones de Zoe/Rafael se comprobaron literalmente contra HEAD anterior: **sin cambios de texto**, solo nuevas entradas; 55/45 s objetivo conservados. Se vincula cada área al ODS 3, diferenciando función principal, complementarias y apoyo visual.
+
+Se releyeron la consigna (multiusuario, persistencia, panel y red local) y la rúbrica adjuntas. La participación de los siete equipos se coordina en paralelo, sin detener el recorrido; el panel muestra resultados efectivamente recibidos y no se da por probada simultaneidad por contar pestañas. No se afirma impacto clínico ni validación con beneficiarios. La calculadora retirada no reaparece.
+
+Se conserva el sentido de la apertura del usuario y su reflexión exacta. La cifra añadida por el usuario «21,1 millones sin acceso» no se confirmó en las búsquedas realizadas; se deja constancia de que requiere fuente y se usa una frase sin cifra en el texto pronunciado, no se la atribuye a INEI ni se inventa un año/denominador. INEI T1-2025 mantiene alcance documentado.
+
+Guion, tarjeta y ambos PDF regenerados; orden y términos comprobados, tarjeta de una página. No cambia software ni se reejecutan sus pruebas. Tiempos son de ensayo, no duración certificada de lectura.
+
+---
+
 ## 2026-11-27 · ADN coherente, retirada de calculadora y gestiones personales
 
 ### Cambios
