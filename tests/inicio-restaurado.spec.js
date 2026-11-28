@@ -19,15 +19,16 @@ test('experiencias visibles, título primero, ADN sin caja y modelos accesibles'
   await page.locator('[data-open-scene=hospital]').click();await expect(page.locator('#view-planos')).toHaveClass(/is-active/);
   expect(errors).toEqual([]);
 });
-test('calculadora retirada; gestiones disponibles para las tres experiencias y móvil',async({page})=>{
+test('calculadora y gestiones retiradas en las tres experiencias; Solicitudes sigue disponible',async({page})=>{
   await page.setViewportSize({width:390,height:844});await enter(page);
   await expect(page.locator('.supply-planner')).toHaveCount(0);
   for(const role of ['CIU','POSTA','AGC']){
     await page.locator('#guided-role').selectOption(role);
-    await expect(page.locator('#personal-title')).toBeVisible();
+    await expect(page.locator('#personal-title')).toHaveCount(0);
+    await expect(page.locator('#personal-date')).toHaveCount(0);
+    await expect(page.locator('.personal-actions')).toHaveCount(0);
   }
-  await page.locator('#personal-kind').selectOption('recurso');
-  await page.locator('[data-personal-open=recurso]').click();
+  await page.evaluate(()=>window.Vitara.abrirVista('solicitudes'));
   await expect(page.locator('#view-solicitudes')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });

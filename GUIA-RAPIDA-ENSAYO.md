@@ -11,7 +11,7 @@
 | 04:45–06:15 | Dh introduce; D muestra | **Encontrar atención:** Buscar y comparar / Solicitar verificación / Orientación y ayuda. ODS 3: siguiente paso. Preparar sin enviar. |
 | 06:15–08:00 | Dh introduce; D muestra | **Explorar recursos:** Territorio / Espacios / Equipos y dispositivos. Mapa 24 + Callao, un modelo, una ficha/fabricante. Contexto para cuidar. |
 | 08:00–09:15 | D muestra; Zoe 08:35–09:00; Dh enlaza | **Entender y organizar:** SISMED / Bienestar y accesibilidad / Fuentes y límites. Texto grande mientras Zoe habla. Información comprensible y trazable. |
-| 09:15–10:00 | D · Inicio | Mi próxima gestión: SIS → fecha futura → guardar → .ics. Solo navegador; no cita ni aviso automático de VITARA. |
+| 09:15–10:00 | D · Solicitudes | Preparar recurso, cantidad, unidad, sede y pregunta. Revisar antes de enviar. |
 | 10:00–11:15 | D envía; Rafael 11:00–11:15 | Solicitudes: Guantes de examen — ensayo / 6 cajas / Equipo VITARA. POST → validación → registro → código. |
 | 11:15–12:15 | D · panel por primera vez | Acceso ya autenticado; indicadores/filtro/caso nuevo. Mostrar cambios reales y registros visitantes consentidos; responder y recuperar desde portal. |
 | 12:15–13:00 | D · persistencia; Rafael 12:30–12:45; Dh enlaza | Recargar/recuperar. Local con servidor/LAN, otra base. Pruebas técnicas ≠ validación con beneficiarios. |

@@ -2,7 +2,7 @@
 
 **Objetivo: 15 minutos con clics y pausas.** Daniela controla pantalla, demostración y explicación técnica. Dharma articula el problema, el ODS y la utilidad de cada área. Se reduce el cambio de voz a transiciones de bloque. **Los seis parlamentos de Zoe y Rafael se mantienen literalmente**, con sus 55 s y 45 s objetivo; cambian los momentos de entrada, no sus textos.
 
-**Orden:** problema → acceso → Inicio → arquitectura → tres áreas y subdivisiones → gestión personal → envío real → panel administrativo → respuesta/seguimiento → evidencia, continuidad y cierre.
+**Orden:** problema → acceso → Inicio → arquitectura → tres áreas y subdivisiones → preparación de consulta → envío real → panel administrativo → respuesta/seguimiento → evidencia, continuidad y cierre.
 
 **Nota de exactitud, no se lee:** se conserva el sentido de la apertura propuesta por Daniela. No se confirmó una fuente para «21,1 millones de peruanos carecen de acceso a servicios de salud», por lo que se sustituye solo esa afirmación por una frase sin cifra. El dato INEI sí tiene periodo y denominador documentados; no equivale a ausencia de toda atención. La reflexión «De poco sirve…» es del equipo, no de Chávez. El impacto se plantea como objetivo y como resultado de tareas observables, no como efecto clínico ya medido.
 
@@ -17,7 +17,7 @@
 | 04:45–06:15 | Encontrar atención · Dharma introduce, Daniela demuestra | Buscar y comparar / Solicitar verificación / Orientación y ayuda |
 | 06:15–08:00 | Explorar recursos · Dharma introduce, Daniela demuestra | Territorio / Espacios / Equipos y dispositivos; fabricantes |
 | 08:00–09:15 | Entender y organizar · Daniela; Zoe 08:35–09:00; Dharma enlaza | SISMED / Bienestar y accesibilidad / Fuentes y límites |
-| 09:15–10:00 | Gestión personal · Daniela | Canal, fecha futura, guardado local, .ics y estado manual |
+| 09:15–10:00 | Preparación de consulta · Daniela | Revisar recurso, cantidad, unidad, sede y pregunta antes del envío |
 | 10:00–11:15 | Consulta real · Daniela; Rafael 11:00–11:15 | Formulario, validación, confirmación y código |
 | 11:15–12:15 | Administración y seguimiento · Daniela | Nuevos registros, filtros/indicadores reales, respuesta, recuperación |
 | 12:15–13:00 | Evidencia y continuidad · Daniela; Rafael 12:30–12:45; Dharma enlaza | Recarga, límites de validación, Internet/LAN |
@@ -158,18 +158,16 @@ Los tramos de demo incluyen clics; no recitar por encima de todas las esperas. E
 
 [Daniela señala fuente y fecha; las cifras 339/92,9 % solo se añaden si se comprobó el documento primario y hay tiempo. No son necesarias para esta versión del parlamento.]
 
-# 8 · De la información a una gestión · 09:15–10:00
+# 8 · Preparar una consulta concreta · 09:15–10:00
 
-[Daniela vuelve a Inicio, abre Mi próxima gestión, elige Consultar mi afiliación al SIS, fecha futura y Guardar.]
+[Daniela abre Solicitudes y prepara el caso del equipo, sin enviarlo todavía.]
 
 **Daniela:**
-> Después de encontrar un canal, podemos organizar el siguiente paso. En **Mi próxima gestión** elijo qué necesito hacer y cuándo quiero retomarlo. Solo guardamos el tipo de gestión y la fecha en este navegador, no datos clínicos.
+> Después del recorrido, vamos a unir lo que vimos en una acción concreta. Abro Solicitudes y reviso qué recurso necesito consultar, la cantidad, la unidad y la sede de referencia.
 >
-> Descargo el recordatorio y puedo importarlo en mi calendario. VITARA no agenda una cita ni envía avisos automáticos. También puedo actualizar el estado o borrarlo: ese estado lo marca la persona, no la institución.
+> Usaremos «Guantes de examen — ensayo», seis cajas y el alias «Equipo VITARA», sin información médica ni datos personales. Seleccionar una sede no significa contactarla automáticamente.
 >
-> Esta es una función complementaria. Ahora demostraré la principal: enviar una consulta de recurso y recuperar la respuesta del operador.
-
-[Descargar .ics, sin detenerse a abrir una aplicación de calendario. No usar la calculadora retirada.]
+> Todavía no he enviado nada. Primero reviso la pregunta; después confirmaré para mostrar cómo llega al panel del operador y cómo recuperamos su respuesta.
 
 # 9 · Función principal: enviar una consulta real · 10:00–11:15
 
@@ -228,7 +226,7 @@ Los tramos de demo incluyen clics; no recitar por encima de todas las esperas. E
 > Queremos que la persona entienda lo que encontró y sepa qué hacer después. Para mejorar la lectura, necesitamos escuchar a quienes usen la página y conocer qué les cuesta más.
 
 **Daniela:**
-> La función principal que acabamos de demostrar es la consulta con respuesta y seguimiento. La complementan la gestión personal, la exploración territorial y las herramientas de lectura y comparación.
+> La función principal que acabamos de demostrar es la consulta con respuesta y seguimiento. La complementan la exploración territorial, los canales oficiales y las herramientas de lectura y comparación.
 >
 > Para evaluar su utilidad mediríamos cuántas personas completan el envío, cuánto tardan y cuántas recuperan la respuesta. No confundimos esos resultados con atención médica o impacto clínico ya demostrado.
 
@@ -302,7 +300,7 @@ No exportar el listado de perfiles para mostrarlo al jurado. Si se usa un respal
 | Criterio (0–4) | Evidencia que verá el jurado | Evitar |
 |---|---|---|
 | 1. Problemática y ODS | INEI con denominador/periodo, beneficiarios, objetivo concreto, ODS 3 principal | Convertir el dato en causalidad o afirmar que resolvemos la infraestructura física |
-| 2. Pertinencia e innovación | Dato con límites → consulta trazable; gestión personal con calendario y estado local; personalización por experiencia/público | Presentar una galería 3D como la solución logística o una resta como optimizador |
+| 2. Pertinencia e innovación | Dato con límites → consulta trazable; canales oficiales y consulta con código; personalización por experiencia/público | Presentar una galería 3D como la solución logística o una resta como optimizador |
 | 3. Funcionamiento tecnológico | Caso real de ensayo enviado por Daniela, mismo servidor/panel, respuesta y recuperación; público opcional en paralelo; almacenamiento y alternativa local | Capturas preparadas haciéndolas pasar por acciones en vivo, SSE = personas, cloud = local |
 | 4. Diseño, UX y accesibilidad | Selección de experiencia/público, simplificación semanal, foco visible, texto ampliable, menú progresivo | Afirmar cumplimiento WCAG o accesibilidad universal sin evaluación |
 | 5. Comunicación y equipo | Daniela demuestra y explica el código; Dharma articula la propuesta; Zoe/Rafael aportan frases sencillas y ensayadas | Rafael/Zoe solo saludando; memorizar funciones que no pueden demostrar |
@@ -316,7 +314,6 @@ Rúbrica no otorga puntos automáticamente por cantidad de pruebas o pantallas. 
 - **¿Qué almacena?** Consultas, estados/respuestas y, solo con consentimiento, perfiles/actividad permitida. No guardamos mensajes del orientador ni pedimos información clínica. El servidor y el alojamiento pueden tener registros técnicos; no prometemos anonimato absoluto.
 - **¿Para qué sirven el ADN y los modelos?** Para exploración educativa. Los componentes tienen correspondencia estructural; no diagnostican ni indican tratamientos.
 - **¿Gestión es administrador?** No. Es una prioridad de contenido. Administración exige autenticación y permisos separados.
-- **¿El recordatorio agenda una cita o envía avisos?** No. Guardamos una gestión local y descargamos un .ics que la persona importa en su calendario. El calendario gestiona el aviso según sus ajustes. No se vincula a Google ni confirma atención; puede borrarse.
 - **¿Qué cambia por edad?** La orientación elegida y la lectura disponible; no hay perfilado automático de Google ni recomendaciones clínicas por edad. Seleccionamos el público al que se dirige la orientación, no una fecha de nacimiento.
 - **¿Usaron IA?** Arena se utilizó como apoyo de desarrollo, junto con revisión y pruebas del equipo. El orientador local no se presenta como un médico ni como IA general conectada. No atribuir capacidades de un proveedor no configurado.
 - **¿Es gratis?** La implementación no requiere licencias pagadas; usamos modalidades gratuitas verificadas por el equipo. Los planes externos tienen límites y deben revisarse; la alternativa local no contrata un servicio.
@@ -327,7 +324,7 @@ Rúbrica no otorga puntos automáticamente por cantidad de pruebas o pantallas. 
 |---|---|---|
 | HTML | Lenguaje de marcado que estructura el contenido; no es el motor de las interacciones | Formularios, títulos y etiquetas de campos |
 | CSS | Reglas de presentación y adaptación de tamaños | Distribución móvil, colores, hovers y texto legible |
-| JavaScript | Lenguaje de programación de las interacciones; también se ejecuta en servidor mediante Node.js | Filtros, gestiones personales y envío del formulario |
+| JavaScript | Lenguaje de programación de las interacciones; también se ejecuta en servidor mediante Node.js | Filtros y envío del formulario |
 | Frontend / backend | Interfaz del navegador / lógica y permisos del servidor | Visitante prepara consulta; servidor la valida y guarda |
 | Three.js | Biblioteca JavaScript para gráficos 3D | Giro y selección de componentes del ADN; no crea automáticamente el GLB |
 | Node.js | Entorno de ejecución, no un lenguaje aparte | Servidor HTTP y rutas de la API |
@@ -347,4 +344,4 @@ No llamar a HTML/CSS «los tres lenguajes de programación» junto a JavaScript,
 3. «Rubrica_para_Code_Battle (1).pdf», 1 página, entregado por el equipo: cinco criterios, máximo 20 puntos por jurado.
 4. «Consigna Oficial Code Battle — Concurso final 2026», entregada por el equipo: demostración pública/local, privacidad, costo cero, pruebas y exposición de cuatro integrantes.
 5. «Documentación técnica Vitara.pdf», 11 páginas, entregada por el equipo: antecedente conceptual; correcciones de alcance en DOCUMENTACION-DEMO-VIGENTE.md.
-6. Código de esta versión: server.mjs, server-services.mjs, server-persistence.mjs, google-auth.mjs, vitara-requests.js, gestion-personal.js, descubrir.js y tests/. La rúbrica y los PDF no reemplazan comprobar la versión desplegada.
+6. Código de esta versión: server.mjs, server-services.mjs, server-persistence.mjs, google-auth.mjs, vitara-requests.js, descubrir.js y tests/. La rúbrica y los PDF no reemplazan comprobar la versión desplegada.

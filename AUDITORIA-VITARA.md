@@ -1,3 +1,11 @@
+## 2026-11-27 · Retirada de Mi próxima gestión
+
+Petición expresa del propietario: eliminar la opción mostrada, sin sustituto. Se eliminan `gestion-personal.js` y CSS, sus cargas y selectores residuales. No hay formulario de fecha, calendario ni lista de gestiones en ninguna experiencia. Solicitudes, entrevista, ADN y catálogo se conservan. Los datos antiguos no se leen; Privacidad mantiene su borrado general de claves `vitara.*`, sin borrar preferencias o consultas ajenas de forma automática.
+
+Documentación, guion y tarjeta ya no presentan la herramienta; el tramo correspondiente pasa a revisar el formulario de Solicitudes existente, sin cambiar frases de Zoe/Rafael. PDF regenerados. **5/5 pruebas dirigidas** aprobadas (`inicio-restaurado`, `adn-catalogo`), `/tmp/vitara-retira-gestiones.log`. No se repite suite completa. Build y diff-check comprobados.
+
+---
+
 ## 2026-11-27 · Entrevista profesional aportada por el propietario
 
 - Se ejecutó `git fetch origin` y se localizaron en `origin/main` los dos archivos subidos por el propietario: `images (2).png` y `redpandacompress_WhatsApp Video 2026-11-28 at 1.56.04 PM.mp4`. Se recuperaron únicamente esos activos, sin cambiar de rama ni mezclar main. Se integran bajo `assets/entrevista/` con nombres descriptivos.
