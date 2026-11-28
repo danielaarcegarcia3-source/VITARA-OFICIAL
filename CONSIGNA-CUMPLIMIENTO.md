@@ -1,3 +1,5 @@
+> **Nota de vigencia:** para la exposición actual usar [DOCUMENTACION-DEMO-VIGENTE.md](DOCUMENTACION-DEMO-VIGENTE.md) y [SPEECH-VITARA-15-MINUTOS.md](SPEECH-VITARA-15-MINUTOS.md). Validación de esta revisión: 71/71 UI, 34 servicios, 102 seguridad; detalle en AUDITORIA-VITARA.md. Las tablas/resultados de abajo son antecedentes históricos: en operación normal no se admiten correos ficticios, Render exige PostgreSQL, local puede usar JSON y no hay sincronización automática. La verificación pública/física y Google real deben confirmarse por separado; no inferir su estado de las cifras de pruebas.
+
 # Consigna Code Battle 2026 · matriz de cumplimiento VITARA
 
 Fuente contrastada: PDF aportado por el usuario, “Consigna Oficial Code Battle – Concurso final 2026”, Club Tech-Masters, Prof. Saúl Pajares. Entrega 27/11 y exposición 28/11/2026. Esta matriz no inventa validaciones ni reemplaza la evaluación del docente.

@@ -583,3 +583,11 @@ html[data-contraste="alto"]
 #login-card #access-role { width:100%; margin-top:5px; padding:10px 12px; cursor:pointer; }
 #access-role-hint { color:#587365; font-size:11px; line-height:1.6; margin:7px 0 13px; }
 #login-card #access-role:focus-visible { outline:3px solid #91cddd; outline-offset:2px; }
+.supply-planner[hidden] { display:none !important; }
+.supply-fields select { min-width:0; width:100%; box-sizing:border-box; padding:12px; border:1px solid #8db5b8; background:#fffdf6; border-radius:8px; color:#204c4c; }
+.supply-steps { padding-left:22px; line-height:1.9; max-width:80ch; }
+.supply-limits { font-size:12px; line-height:1.8; margin-top:18px; }
+.supply-limits summary { cursor:pointer; font-weight:600; }
+.guided-context { background:#eef3e6; border-left:3px solid #8cbda5; padding:14px 17px; line-height:1.8; color:#365d4e; font-size:13px; margin:0 0 22px; }
+.guided-heading label { max-width:100%; }
+.guided-heading select { max-width:100%; }

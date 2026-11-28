@@ -1,3 +1,5 @@
+> **Nota de vigencia:** para la exposición actual usar [DOCUMENTACION-DEMO-VIGENTE.md](DOCUMENTACION-DEMO-VIGENTE.md) y [SPEECH-VITARA-15-MINUTOS.md](SPEECH-VITARA-15-MINUTOS.md). Validación de esta revisión: 71/71 UI, 34 servicios, 102 seguridad; detalle en AUDITORIA-VITARA.md. Las tablas/resultados de abajo son antecedentes históricos: en operación normal no se admiten correos ficticios, Render exige PostgreSQL, local puede usar JSON y no hay sincronización automática. La verificación pública/física y Google real deben confirmarse por separado; no inferir su estado de las cifras de pruebas.
+
 # V&V · matriz vigente de pruebas VITARA
 
 Revisión 27/11/2026. Sustituye la matriz histórica que afirmaba 12 dispositivos físicos, tiempos de respuesta no revalidados y una publicación estática completa. **No usar resultados antiguos como evidencia de esta entrega.**

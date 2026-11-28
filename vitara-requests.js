@@ -114,7 +114,7 @@
       codeBox(s);
       guardarReciente(s);
       renderRecientes();
-      V.addNotif(`Solicitud ${s.codigo} recibida. La sede puede responderla desde el panel institucional.`);
+      V.addNotif(`Solicitud ${s.codigo} recibida. El operador de VITARA puede responder desde el panel.`);
       toast(data.duplicadoPrevenido ? 'Esa solicitud ya existía. Recuperamos el mismo código.' : 'Solicitud registrada. Guarda tu código.');
       $('#sol-item').value = '';
       $('#sol-alias').value = '';$('#sol-cantidad').value='';
@@ -131,9 +131,9 @@
     const estados = ['recibida', 'en_revision', 'respondido'];
     const idx = s.estado === 'respondido' || s.estado === 'no_disponible' ? 2 : estados.indexOf(s.estado);
     const defs = [
-      ['Solicitud recibida', 'El código quedó registrado en el servidor local.'],
-      ['Verificación en sede', 'El personal revisa stock, equipo o cadena de frío.'],
-      ['Respuesta publicada', 'La sede indica si está disponible, restringido o no disponible.']
+      ['Solicitud recibida', 'El código quedó registrado en el servidor de esta instalación.'],
+      ['En revisión por el operador', 'El operador revisa tu consulta. Esto no certifica una verificación en la sede.'],
+      ['Respuesta publicada', 'El operador publica una nota. Comprueba su alcance antes de desplazarte.']
     ];
     return `<div class="timeline">${defs.map((d, i) => `<div class="tl-step ${i < idx ? 'is-done' : i === idx ? 'is-current' : ''}">
       <span class="tl-dot">${i < idx ? icon('check', 'i--sm') : ''}</span>
@@ -265,6 +265,16 @@
         ['Emergencias', 'Si hay riesgo de vida, llama al SAMU 106. No esperes a que la aplicación responda.', ['canales', 'Llamar al 106']]
       ]
     },
+    adultos: {
+      titulo: 'Para personas adultas',
+      intro: 'Organiza tu consulta sin exponer información clínica. El portal orienta, no diagnostica ni prescribe.',
+      cards: [
+        ['Antes de desplazarte', 'Revisa fuente, fecha y dirección del establecimiento. El directorio no confirma una atención ni stock actual.', ['mapas', 'Explorar directorio']],
+        ['Confirma el recurso', 'Indica nombre, presentación y cantidad. Guarda el código privado para consultar la respuesta del operador.', ['solicitudes', 'Preparar consulta']],
+        ['Tratamientos', 'No cambies dosis ni suspendas tratamientos por información de este portal. Consulta a un profesional de salud.', ['canales', 'Ver orientación oficial']],
+        ['Privacidad', 'No escribas DNI, diagnósticos ni historias clínicas en las solicitudes. Google es opcional para explorar.', null]
+      ]
+    },
     mayores: {
       titulo: 'Para adultos mayores',
       intro: 'Lectura amplia, botones grandes y llamadas directas. Puedes activar el texto grande desde esta misma tarjeta.',
@@ -282,7 +292,8 @@
     if (!panel) return;
     const seg = $('#audience-seg');
     const pintar = (key) => {
-      const a = AUDIENCIAS[key] || AUDIENCIAS.ninos;
+      const a = AUDIENCIAS[key] || AUDIENCIAS.adultos;
+      seg?.querySelectorAll('[data-aud]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.aud === key)));
       panel.innerHTML = `<h3>${esc(a.titulo)}</h3><p>${esc(a.intro)}</p>
         <div class="audience-grid">${a.cards.map(([t, d, accion]) => `<div class="mini-card">
           <h4>${icon(key === 'ninos' ? 'people' : key === 'jovenes' ? 'play' : 'accessibility', 'i--sm')} ${esc(t)}</h4>
@@ -297,14 +308,20 @@
         V.abrirVista(target, a.dataset.audQ ? { query: a.dataset.audQ } : {});
       }));
     };
-    pintar('ninos');
+    pintar(V.store.get('vitara.audience', 'adultos'));
+    if (!panel.dataset.audienceBound) {
+      panel.dataset.audienceBound = '1';
+      window.addEventListener('vitara:audience', () => pintar(V.store.get('vitara.audience', 'adultos')));
+    }
     if (seg && !seg.dataset.bind) {
       seg.dataset.bind = '1';
       seg.addEventListener('click', (e) => {
         const b = e.target.closest('[data-aud]');
         if (!b) return;
         seg.querySelectorAll('[data-aud]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        V.store.set('vitara.audience', b.dataset.aud);
         pintar(b.dataset.aud);
+        window.dispatchEvent(new Event('vitara:audience'));
       });
     }
   }

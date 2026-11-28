@@ -57,11 +57,13 @@ test("tres áreas progresivas, tres subcategorías y prioridades por perfil sin 
   await expect(page.locator("#guided-profile-note")).toContainText(
     "no acredita",
   );
-  await page.locator("#guided-priority input").first().check();
+  await expect(page.locator("#guided-priority")).toHaveCount(0);
+  await page.locator("#guided-audience").selectOption("mayores");
   await page.reload();
   await page.locator("#splash-skip").evaluate((e) => e.click());
   await page.locator("#access-form [type=submit]").click();
-  await expect(page.locator("#guided-priority input").first()).toBeChecked();
+  await expect(page.locator("#guided-audience")).toHaveValue("mayores");
+  await expect(page.locator("#guided-context")).toContainText("lectura ampliable");
 });
 
 test("ADN grande con seis anclas reales, capas, zoom, órbita y ampliación con cierre", async ({
@@ -112,7 +114,7 @@ test("cantidad y pregunta llegan al servidor, sin dosis ni existencias inventada
   request,
 }) => {
   await enter(page, "POSTA");
-  await page.locator("#guided-start-task").click();
+  await page.evaluate(() => window.Vitara.abrirVista("solicitudes"));
   await page.locator("#sol-item").fill("Monitor de referencia");
   await page.locator("#sol-cat").selectOption("equipo");
   await page.locator("#sol-cantidad").fill("3");

@@ -22,13 +22,13 @@ test('experiencias visibles, título primero, ADN sin caja y modelos accesibles'
 test('brecha logística calcula y prepara sin enviar ni cortar cantidades; prioridades y móvil',async({page})=>{
   let posts=0;page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/solicitudes'))posts++;});
   await page.setViewportSize({width:390,height:844});await enter(page);
-  await page.locator('#guided-role').selectOption('POSTA');await expect(page.locator('#supply-role')).toContainText('personal de salud');
-  await page.locator('#supply-resource').fill('Guantes, cajas');await page.locator('#supply-stock').fill('4');await page.locator('#supply-daily').fill('2.5');await page.locator('#supply-days').fill('7');await page.locator('#supply-form [type=submit]').click();
-  await expect(page.locator('#supply-result')).toContainText('14 unidades');
-  await page.locator('#supply-stock').fill('100');await expect(page.locator('#supply-prepare')).toBeHidden();await page.locator('#supply-form [type=submit]').click();await expect(page.locator('#supply-result')).toContainText('0 unidades');await expect(page.locator('#supply-prepare')).toBeHidden();
-  await page.locator('#supply-daily').fill('100000');await page.locator('#supply-form [type=submit]').click();await expect(page.locator('#supply-result')).toContainText('Supera el límite');await expect(page.locator('#supply-prepare')).toBeHidden();
-  await page.locator('#supply-stock').fill('4');await page.locator('#supply-daily').fill('2.5');await page.locator('#supply-form [type=submit]').click();await page.locator('#supply-prepare').click();
-  await expect(page.locator('#sol-item')).toHaveValue('Guantes, cajas');await expect(page.locator('#sol-cantidad')).toHaveValue('14');await expect(page.locator('#sol-cat')).toHaveValue('otro');expect(posts).toBe(0);
+  await page.locator('#guided-role').selectOption('AGC');await expect(page.locator('#supply-role')).toContainText('gestión de recursos');
+  await page.locator('#supply-resource').fill('Guantes, cajas');await page.locator('#supply-stock').fill('4');await page.locator('#supply-weekly').fill('10');await page.locator('#supply-form [type=submit]').click();
+  await expect(page.locator('#supply-result')).toContainText('Faltarían 6 cajas');
+  await page.locator('#supply-stock').fill('100');await expect(page.locator('#supply-prepare')).toBeHidden();await page.locator('#supply-form [type=submit]').click();await expect(page.locator('#supply-result')).toContainText('Sí alcanza');await expect(page.locator('#supply-prepare')).toBeHidden();
+  await page.locator('#supply-weekly').fill('100000');await page.locator('#supply-form [type=submit]').click();await expect(page.locator('#supply-result')).toContainText('Supera el límite');await expect(page.locator('#supply-prepare')).toBeHidden();
+  await page.locator('#supply-stock').fill('4');await page.locator('#supply-weekly').fill('10');await page.locator('#supply-form [type=submit]').click();await page.locator('#supply-prepare').click();
+  await expect(page.locator('#sol-item')).toHaveValue('Guantes, cajas');await expect(page.locator('#sol-cantidad')).toHaveValue('6');await expect(page.locator('#sol-cat')).toHaveValue('otro');expect(posts).toBe(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('Google puede iniciarse sin nombre ni correo escritos, nunca se simulan las credenciales',async({page})=>{

@@ -82,32 +82,14 @@
     CIU: {
       name: "Ciudadanía",
       first: "acceso",
-      title: "Encuentra una ruta antes de desplazarte.",
-      tasks: [
-        "Identificar el recurso y su presentación.",
-        "Revisar fuente, fecha y dirección publicada.",
-        "Pedir confirmación y guardar el código de seguimiento.",
-      ],
     },
     POSTA: {
       name: "Personal de posta o salud",
       first: "recursos",
-      title: "Prepara una consulta de recursos con contexto.",
-      tasks: [
-        "Precisar el recurso, cantidad y unidad requerida.",
-        "Revisar los equipos y accesorios de referencia.",
-        "Enviar la pregunta y seguir la respuesta del operador.",
-      ],
     },
     AGC: {
       name: "Gestión",
       first: "evidencia",
-      title: "Convierte el reporte en preguntas verificables.",
-      tasks: [
-        "Revisar el corte del reporte regional.",
-        "Comparar dos redes sin confundirlas con sedes.",
-        "Documentar una necesidad y revisar su seguimiento.",
-      ],
     },
   };
   const rail = $("#rail"),
@@ -160,7 +142,7 @@
   guide.className = "guided-home";
   guide.setAttribute("aria-label", "Elige una de tres áreas");
   guide.innerHTML =
-    '<div class="guided-heading"><div><p class="eyebrow">TRES ÁREAS / PASO A PASO</p><h2>¿Qué necesitas hacer hoy?</h2><p id="guided-profile-note"></p></div><label>Tu experiencia<select id="guided-role"><option value="CIU">Ciudadanía</option><option value="POSTA">Personal de posta o salud</option><option value="AGC">Gestión</option></select></label></div><div class="guided-area-grid"></div><section id="guided-subcategories" hidden aria-live="polite"></section><section class="guided-priority" id="guided-priority"></section>';
+    '<div class="guided-heading"><div><p class="eyebrow">TRES ÁREAS / PASO A PASO</p><h2>¿Qué necesitas hacer hoy?</h2><p id="guided-profile-note"></p></div><label>Tu experiencia<select id="guided-role"><option value="CIU">Ciudadanía</option><option value="POSTA">Personal de posta o salud</option><option value="AGC">Gestión</option></select></label><label>¿Para quién buscas orientación?<select id="guided-audience"><option value="ninos">Niñas y niños, con acompañamiento</option><option value="jovenes">Jóvenes</option><option value="adultos">Personas adultas</option><option value="mayores">Personas adultas mayores</option></select></label></div><p id="guided-context" class="guided-context"></p><div class="guided-area-grid"></div><section id="guided-subcategories" hidden aria-live="polite"></section>';
   hero.after(guide);
   home.append(guide);
   function openArea(id) {
@@ -214,24 +196,27 @@
       .querySelectorAll("[data-open-area]")
       .forEach((b) => (b.onclick = () => openArea(b.dataset.openArea)));
     $("#guided-subcategories").hidden = true;
-    const saved = V.store.get("vitara.tasks." + key, []);
-    $("#guided-priority").innerHTML =
-      `<div><span class="eyebrow">TU RUTA / ${profile.name}</span><h3>${profile.title}</h3><p>Una lista de preparación guardada solo en este dispositivo. No valida una atención ni contiene datos clínicos.</p></div><div>${profile.tasks.map((task, i) => `<label><input type="checkbox" data-task="${i}" ${saved.includes(i) ? "checked" : ""}><span>${task}</span></label>`).join("")}<button type="button" id="guided-start-task">${key === "AGC" ? "Comparar redes" : "Preparar verificación"} ↗</button></div>`;
-    $("#guided-priority")
-      .querySelectorAll("[data-task]")
-      .forEach(
-        (input) =>
-          (input.onchange = () =>
-            V.store.set(
-              "vitara.tasks." + key,
-              [...$("#guided-priority").querySelectorAll("input:checked")].map(
-                (el) => Number(el.dataset.task),
-              ),
-            )),
-      );
-    $("#guided-start-task").onclick = () =>
-      V.abrirVista(key === "AGC" ? "tablero" : "solicitudes");
+    audienceContext();
   }
+  const audienceNotes = {
+    ninos: "Niñas y niños: lenguaje sencillo y acompañamiento de una persona adulta. No crear solicitudes con datos del menor.",
+    jovenes: "Jóvenes: orientación directa, privacidad y canales de apoyo. No compartas diagnósticos ni datos sensibles.",
+    adultos: "Personas adultas: identifica el recurso y su presentación, revisa la fuente y pide confirmación antes de desplazarte.",
+    mayores: "Personas adultas mayores: lectura ampliable, canales de orientación y opción de pedir acompañamiento. No cambies un tratamiento desde el portal.",
+  };
+  function audienceContext() {
+    const audience = V.store.get("vitara.audience", "adultos");
+    const key = audienceNotes[audience] ? audience : "adultos";
+    $("#guided-audience").value = key;
+    const prefix = role() === "AGC" ? "Gestión: prioriza reportes y consultas logísticas; no se autorizan traslados. " : role() === "POSTA" ? "Personal de salud: prepara recursos, cantidades y preguntas para el operador; sin datos clínicos. " : "Ciudadanía: busca recursos y canales oficiales, sin autodiagnóstico. ";
+    $("#guided-context").textContent = prefix + audienceNotes[key];
+  }
+  $("#guided-audience").onchange = event => {
+    V.store.set("vitara.audience", event.target.value);
+    audienceContext();
+    window.dispatchEvent(new Event("vitara:audience"));
+  };
+  window.addEventListener("vitara:audience", audienceContext);
   $("#guided-role").onchange = (event) => {
     const profile = V.store.get("g3.perfil", {});
     V.store.set("g3.perfil", { ...profile, rol: event.target.value });
