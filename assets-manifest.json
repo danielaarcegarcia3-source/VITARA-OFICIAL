@@ -97,7 +97,9 @@
       "assets/devices/oxygen.png"
     ],
     "welcomeReference": "assets/welcome/globo-referencia.png",
-    "medicationFraming": "assets/illustrations/medicamentos-encuadrado.png"
+    "medicationFraming": "assets/illustrations/medicamentos-encuadrado.png",
+    "professionalInterviewLogo": "assets/entrevista/socios-en-salud.png",
+    "professionalInterviewPoster": "assets/entrevista/vista-previa.jpg"
   },
   "media": {
     "loginVideo": "VIDEOBANNER.mp4",
@@ -105,7 +107,8 @@
     "searchVideo": "videobannerBUSCADOR.mp4",
     "careVideo": "videoparabanner.mp4",
     "welcomeAnimation": "GIF BANNER.gif",
-    "ambientAudio": "MUSICADEFONDO.mp4"
+    "ambientAudio": "MUSICADEFONDO.mp4",
+    "professionalInterview": "assets/entrevista/entrevista-socios-en-salud.mp4"
   },
   "unassignedTextures": [],
   "notes": "Activos nuevos recuperados de origin/main, commit 49dbae0. Vídeo de acceso actualizado con el archivo subido por el propietario en 364638c (20 732 215 bytes); mismo blob, nombre público VIDEOBANNER.mp4. El archivo visitaVR es un quirófano Charité, no una habitación de hospitalización. Las texturas listadas como embebidas coinciden byte por byte con sus originales sueltos.",

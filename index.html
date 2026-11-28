@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./estadisticas-experiencia.css?v=1">
   <link rel="stylesheet" href="./experiencia-guiada.css?v=2">
   <link rel="stylesheet" href="./portal-correcciones.css?v=gestiones-5">
+  <link rel="stylesheet" href="./entrevista-profesional.css?v=1">
 </head>
 <body class="access-locked">
 <section class="access" id="access" aria-label="Acceso a VITARA">
@@ -302,7 +303,12 @@ La información educativa sigue disponible en los botones laterales.</p>
             <div class="home-editorial">
   <article class="care-feature"><div><span class="overline">TECNOLOGÍA CON PROPÓSITO</span><h2>Detrás de cada conexión,<br>hay una vida.</h2><p>Orientación, comunidad y canales oficiales.<br>Dar el primer paso también es cuidarte.</p><button class="btn btn--primary" data-go="canales" type="button">Encuentra orientación ↗</button></div><img src="./imagenmanosysalud.jpg" alt="Manos que representan el cuidado humano" loading="lazy"></article>
   <article class="territory-feature"><div><span class="overline">DEL TERRITORIO A TU BIENESTAR</span><h3>Una región.<br>Muchas conexiones.</h3><button class="btn btn--ghost" data-go="mapas" type="button">Explorar La Libertad ↗</button></div><img src="./MAPADELALIBERTAD3D.png" alt="Ilustración territorial de La Libertad" loading="lazy"></article>
-</div><div class="home-foot"><img class="footer-logo" src="./logo%20VITARA.jpeg" alt="VITARA">
+</div>
+<section class="interview-invite" aria-labelledby="interview-invite-title">
+  <div><p class="eyebrow">ESCUCHAR PARA CONSTRUIR</p><h2 id="interview-invite-title">Una mirada desde la experiencia profesional.</h2><p>Conoce la entrevista a una profesional de Socios En Salud y el contexto de este aporte al proyecto.</p><button class="btn btn--primary" type="button" id="open-professional-interview">Ver entrevista · 1 min 54 s ↗</button></div>
+  <div class="interview-invite-brand"><img src="./assets/entrevista/socios-en-salud.png" alt="Socios En Salud · Partners In Health" width="604" height="331" loading="lazy"><span>Institución de referencia de la entrevistada.<br>No implica convenio ni aval institucional.</span></div>
+</section>
+<div class="home-foot"><img class="footer-logo" src="./logo%20VITARA.jpeg" alt="VITARA">
               <p class="source">Datos: InfoSismedLL · RENIPRESS · DIGEMID · INEI · MINSA · Contraloría. Cada vista indica su fecha de corte.</p>
               <button class="btn btn--sm btn--ghost" type="button" data-go="fuentes">Ver fuentes y metodología <svg class="i i--sm"><use href="#i-arrow-right"/></svg></button>
             </div>
@@ -829,6 +835,26 @@ La información educativa sigue disponible en los botones laterales.</p>
             </div>
             <span class="tag tag--new"><svg class="i i--sm"><use href="#i-book"/></svg> Consulta 23/11/2026</span>
           </div>
+          <section class="professional-interview" id="entrevista-profesional" aria-labelledby="interview-title">
+            <div class="interview-copy">
+              <p class="eyebrow">EXPERIENCIA PROFESIONAL / ESCUCHA Y CONTEXTO</p>
+              <h2 id="interview-title" tabindex="-1">Escuchar también<br>es construir.</h2>
+              <div class="interview-brand"><img src="./assets/entrevista/socios-en-salud.png" alt="Socios En Salud · Partners In Health" width="604" height="331" loading="lazy"></div>
+              <h3>Entrevista a una profesional de Socios En Salud</h3>
+              <p>Compartimos la entrevista proporcionada por el equipo de VITARA como parte de la exploración del problema. Escuchar una perspectiva profesional complementa las fuentes documentales y orienta nuevas preguntas para el proyecto.</p>
+              <dl class="interview-meta"><div><dt>Formato</dt><dd>Video en español · 1 min 54 s</dd></div><div><dt>Procedencia</dt><dd>Archivo aportado por el equipo de VITARA</dd></div><div><dt>Tipo de evidencia</dt><dd>Entrevista exploratoria · aporte cualitativo</dd></div></dl>
+              <p class="interview-scope"><strong>Cómo interpretar este aporte.</strong> La entrevista no acredita por sí sola la eficacia de VITARA, una validación con usuarios ni una alianza o aval de Socios En Salud. El logotipo identifica a la institución de referencia de la entrevistada, no un patrocinio.</p>
+            </div>
+            <figure class="interview-player">
+              <video id="professional-interview-video" controls playsinline preload="none" poster="./assets/entrevista/vista-previa.jpg" width="576" height="1040" aria-label="Entrevista profesional de Socios En Salud" aria-describedby="interview-video-note">
+                <source src="./assets/entrevista/entrevista-socios-en-salud.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video. Usa el enlace para abrir el archivo por separado.
+              </video>
+              <figcaption id="interview-video-note">Reproducción a tu elección, con el audio original. No hay transcripción ni subtítulos revisados disponibles todavía.</figcaption>
+              <p id="interview-playback-status" role="status" hidden>No pudimos reproducir el video en este navegador. Puedes abrir el archivo por separado.</p>
+              <a href="./assets/entrevista/entrevista-socios-en-salud.mp4" target="_blank" rel="noopener noreferrer">Abrir video por separado ↗</a>
+            </figure>
+          </section>
           <div class="source-layout">
             <div class="card" style="padding:0;overflow:hidden">
               <div class="table-toolbar"><div><h3>Registro de fuentes</h3><p class="source" style="margin-top:2px">Entidad, uso y fecha de corte</p></div></div>
@@ -1004,5 +1030,6 @@ La información educativa sigue disponible en los botones laterales.</p>
 <script src="./estadisticas-acciones.js?v=1" defer></script>
 <link rel="stylesheet" href="./gestion-personal.css?v=1">
 <script src="./gestion-personal.js?v=1" defer></script>
+<script src="./entrevista-profesional.js?v=1" defer></script>
 </body>
 </html>

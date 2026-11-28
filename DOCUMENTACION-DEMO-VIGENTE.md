@@ -84,6 +84,14 @@ Para continuidad sin WAN, preparar el proceso local sin `DATABASE_URL` ni `RENDE
 
 El código usa herramientas sin licencia de pago obligatoria. El equipo debe verificar las condiciones vigentes de los planes gratuitos de alojamiento/base de datos, su consumo y ausencia de facturación habilitada; no se certifican cuentas externas desde este documento ni se promete servicio gratuito permanente.
 
+## Entrevista profesional y evidencia cualitativa
+
+**Fuentes y método → Escuchar también es construir** incorpora el video y el logo de Socios En Salud aportados por el propietario a GitHub, con acceso desde Inicio. El video dura aproximadamente 1 min 54 s y mantiene sus bytes y audio originales. El logo se usa solo como identificación contextual, no como patrocinador.
+
+La entrevista complementa la exploración del problema; no se presenta como prueba de eficacia, validación formal con usuarios o aval institucional. No se inventan citas, nombre/cargo, fecha de grabación o conclusiones no verificadas. Las preguntas preparatorias de `ENTREVISTA-SOCIOS-EN-SALUD.md` no constituyen una transcripción de lo grabado.
+
+Reproducción voluntaria con controles, pausa al salir y sin servicios de video de terceros. Hay enlace directo alternativo y mensaje de error. El archivo se incluye en la instalación local preparada; subtítulos y transcripción revisados siguen pendientes. Procedencia y permisos a conservar por el equipo: `assets/entrevista/README.md`.
+
 ## 8. Verification & Validation y evidencias
 
 **Verification:** pruebas de software y contratos: formularios, autorización, idempotencia, solicitudes/respuestas, persistencia, activos, seguridad básica y actualización del panel. **Validation:** utilidad y comprensión por beneficiarios reales; sigue pendiente como evaluación formal. La demo comprueba que un caso funciona con visitantes, no impacto clínico.
