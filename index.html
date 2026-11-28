@@ -8,7 +8,15 @@
   <title>VITARA · Salud verificable por microrred · Grupo 3</title>
   <link rel="stylesheet" href="./tokens.css">
   <link rel="stylesheet" href="./vitara.css">
-  <script>document.documentElement.classList.remove('no-js');</script>
+  <script>
+    document.documentElement.classList.remove('no-js');
+    try {
+      const draft = JSON.parse(sessionStorage.getItem('vitara.access.draft'));
+      if (['conectado','no_conectado','pendiente'].includes(new URLSearchParams(location.search).get('google')) ||
+          (draft?.resume === true && Number.isFinite(draft.updatedAt) && Date.now() - draft.updatedAt >= -60000 && Date.now() - draft.updatedAt <= 86400000))
+        document.documentElement.dataset.accessReturn = 'true';
+    } catch { /* Sin borrador disponible. */ }
+  </script>
   <link rel="icon" type="image/jpeg" href="./logo%20VITARA.jpeg">
   <link rel="stylesheet" href="./ecosistema.css?v=conexiones-2">
   <link rel="stylesheet" href="./experiencia.css?v=conexiones-2">
@@ -35,7 +43,7 @@
     <details class="access-privacy-options"><summary>Privacidad y sincronización</summary><label class="access-consent"><input id="access-sync" type="checkbox"><span>Guardar mi perfil y actividad con consentimiento, hasta 30 días y 7 perfiles. Administración ve usuario, correo y módulos visitados, no mensajes ni búsquedas. Puedes eliminarlo desde Participación.</span></label></details><p id="access-status" role="status"></p>
     <button type="submit">Entrar a VITARA <span>↗</span></button></form>
     <button type="button" id="access-visitor">Explorar sin conectar una cuenta →</button>
-    <p class="access__privacy" id="access-privacy">Solo Google puede verificar tu cuenta. No leemos tu buzón ni pedimos tu contraseña. Puedes explorar sin conectar una cuenta; eso no verifica identidad ni concede permisos administrativos.</p>
+    <p class="access__privacy" id="access-privacy">Solo Google puede verificar tu cuenta. No leemos tu buzón ni pedimos tu contraseña. Puedes explorar sin conectar una cuenta; eso no verifica identidad ni concede permisos administrativos. El formulario se conserva temporalmente para regresar de Google sin perderlo; la sincronización del perfil solo se realiza al confirmar «Entrar a VITARA».</p>
     <div class="access__card-foot"><span class="live-dot"></span> Información con fuente. Atención con propósito.</div>
   </div>
   <footer class="access__footer"><span>DISEÑADO PARA CONECTAR, CREADO PARA CUIDAR.</span><span>ODS 03 · 09 · 10</span></footer>
@@ -1022,11 +1030,12 @@ La información educativa sigue disponible en los botones laterales.</p>
 <script src="./movimiento.js" defer></script>
 <script src="./conexion.js?v=6" defer></script>
 <script src="./bienvenida-holografica.js?v=6" defer></script>
-<script src="./ecosistema.js?v=intro-completa-6" defer></script>
+<script src="./acceso-retorno.js?v=1" defer></script>
+<script src="./ecosistema.js?v=retorno-google-7" defer></script>
 <script src="./experiencia.js?v=conexiones-2" defer></script>
 <script src="./descubrir.js?v=catalogo-8" defer></script>
 <script src="./exploracion-mejoras.js?v=1" defer></script>
-<script src="./experiencia-guiada.js?v=orientacion-4" defer></script>
+<script src="./experiencia-guiada.js?v=retorno-google-5" defer></script>
 <script src="./estadisticas-acciones.js?v=1" defer></script>
 <script src="./entrevista-profesional.js?v=1" defer></script>
 </body>

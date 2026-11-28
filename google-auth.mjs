@@ -29,7 +29,8 @@ export function createGoogleAuth({
     .update(secret || crypto.randomBytes(32))
     .digest();
   const identityCookie = "vitara_google_identity",
-    flowCookie = "vitara_google_flow";
+    flowCookie = "vitara_google_flow",
+    draftCookie = "vitara_google_draft";
   const mac = (value) =>
     crypto.createHmac("sha256", signingKey).update(value).digest("base64url");
   const seal = (value) => {
@@ -95,9 +96,15 @@ export function createGoogleAuth({
     if (!url.pathname.startsWith("/api/google/")) return false;
     if (url.pathname === "/api/google/session" && req.method === "GET") {
       const identity = readIdentity(req);
+      const savedDraft = unseal(cookies(req)[draftCookie]);
+      // Solo es un borrador de formulario; nunca acredita correo, rol o consentimiento efectivo.
+      const draft = savedDraft?.kind === "access-draft" ? savedDraft.draft : null;
+      if (draft) res.setHeader("Set-Cookie", cookie(draftCookie, "", 0));
       send(res, 200, {
         ok: true,
         configured,
+        startUrl: configured ? redirect.origin + "/api/google/start" : null,
+        draft,
         identity: identity
           ? { email: identity.email, nombre: identity.nombre, verified: true }
           : null,
@@ -113,17 +120,44 @@ export function createGoogleAuth({
       res.setHeader("Set-Cookie", [
         cookie(identityCookie, "", 0),
         cookie(flowCookie, "", 0),
+        cookie(draftCookie, "", 0),
       ]);
       send(res, 200, { ok: true });
       return true;
     }
-    if (url.pathname === "/api/google/start" && req.method === "GET") {
+    if (url.pathname === "/api/google/start" && ["GET", "POST"].includes(req.method)) {
+      let draft = null;
+      if (req.method === "POST") {
+        if (!String(req.headers["content-type"] || "").startsWith("application/x-www-form-urlencoded")) {
+          send(res, 415, { ok: false, error: "Formato de acceso no permitido." });
+          return true;
+        }
+        let body = "", bytes = 0;
+        for await (const chunk of req) {
+          bytes += Buffer.byteLength(chunk);
+          if (bytes > 4096) {
+            send(res, 413, { ok: false, error: "El borrador de acceso es demasiado grande." });
+            return true;
+          }
+          body += chunk;
+        }
+        const fields = new URLSearchParams(body);
+        const clean = (name, max) => String(fields.get(name) || "").replace(/[<>\u0000-\u001f]/g, "").slice(0, max);
+        draft = { nombre: clean("nombre", 50), email: clean("email", 254),
+          rol: ["CIU", "POSTA", "AGC"].includes(fields.get("rol")) ? fields.get("rol") : "CIU",
+          sync: fields.get("sync") === "true", privacyOpen: fields.get("privacyOpen") === "true",
+          resume: true, updatedAt: now() };
+      }
       if (!configured) {
         back(res, "pendiente");
         return true;
       }
       // El callback y el inicio deben compartir dominio: una preview no puede leer las cookies de Render.
       if (req.headers.host && req.headers.host !== redirect.host) {
+        if (req.method === "POST") {
+          send(res, 409, { ok: false, error: "Inicia Google desde el dominio configurado del acceso." });
+          return true;
+        }
         res.writeHead(303, {
           Location: redirect.origin + "/api/google/start",
           "Cache-Control": "no-store",
@@ -160,7 +194,10 @@ export function createGoogleAuth({
       flows.set(state, { exp, verifier });
       res.setHeader(
         "Set-Cookie",
-        cookie(flowCookie, seal({ kind: "flow", state, exp }), 600),
+        draft ? [
+          cookie(flowCookie, seal({ kind: "flow", state, exp }), 600),
+          cookie(draftCookie, seal({ kind: "access-draft", draft, exp }), 600),
+        ] : cookie(flowCookie, seal({ kind: "flow", state, exp }), 600),
       );
       const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       target.search = new URLSearchParams({
@@ -260,10 +297,8 @@ export function createGoogleAuth({
         ]);
         back(res, "conectado");
       } catch {
-        res.setHeader("Set-Cookie", [
-          cookie(flowCookie, "", 0),
-          cookie(identityCookie, "", 0),
-        ]);
+        // Un reintento fallido no borra una identidad anterior aún válida.
+        res.setHeader("Set-Cookie", cookie(flowCookie, "", 0));
         back(res, "no_conectado");
       }
       return true;

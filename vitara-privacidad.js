@@ -137,13 +137,14 @@
   // Borra todas las claves de VITARA (localStorage y sessionStorage).
   function borrarDatosLocales() {
     const claves = clavesLocales();
+    window.VitaraAccessDraft?.clear();
     for (const k of claves) {
       try { localStorage.removeItem(k); } catch { /* ignorar */ }
     }
     try {
       for (let i = sessionStorage.length - 1; i >= 0; i--) {
         const k = sessionStorage.key(i);
-        if (k && (k.indexOf(PREFIJO) === 0 || k === 'adminTokenG3')) sessionStorage.removeItem(k);
+        if (k && (k.indexOf(PREFIJO) === 0 || k.startsWith('vitara.') || k === 'adminTokenG3')) sessionStorage.removeItem(k);
       }
     } catch { /* ignorar */ }
     return claves.length;

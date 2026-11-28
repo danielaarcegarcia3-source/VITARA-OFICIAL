@@ -66,6 +66,7 @@ Se mantiene retirado «Tu ruta». Los históricos `vitara.tasks.*` no se usan: l
 - Contraseñas administrativas protegidas con scrypt; sesiones/tokens y permisos controlados en servidor; validación, escape de salida, CSP, límites por petición y restricciones de origen/archivos. Defensa básica, no garantía de invulnerabilidad ni pentest completo.
 - Las consultas no piden identidad, pero no se promete anonimato absoluto: códigos y registros técnicos del alojamiento requieren cuidado.
 - Hay pruebas automatizadas de siete clientes simultáneos y solicitudes reales en procesos aislados. **No son siete equipos físicos** ni una prueba ilimitada de carga. Las conexiones SSE pueden incluir pestañas; el contador no equivale a personas.
+- El retorno OAuth abre directamente el acceso y conserva usuario, experiencia y selección de sincronización, también tras recargar. Solo Google acredita el correo; el borrador temporal no inicia sesión ni sincroniza automáticamente (ver `GOOGLE-ACCESO.md`).
 - OAuth tiene estado temporal en memoria; un reinicio durante el flujo puede exigir reintentar. Esta arquitectura no anuncia escalado multiinstancia validado.
 
 ## 7. Alternativa local y costo cero

@@ -45,6 +45,13 @@ if (!Number.isInteger(DIAS_RETENCION) || DIAS_RETENCION < 1 || DIAS_RETENCION > 
 // Autorizar únicamente scripts inline conocidos; no aceptar handlers HTML arbitrarios.
 const INLINE_HASHES = ['index.html', 'admin.html'].flatMap(name => [...fs.readFileSync(path.join(ROOT_DIR, name), 'utf8').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].filter(match => match[1].trim()).map(match => `'sha256-${crypto.createHash('sha256').update(match[1]).digest('base64')}'`));
 
+// Único destino externo del formulario: el dominio OAuth configurado por el propietario.
+let googleFormOrigin = '';
+try {
+  const callback = new URL(process.env.GOOGLE_REDIRECT_URI);
+  if (callback.protocol === 'https:' || (process.env.NODE_ENV !== 'production' && callback.protocol === 'http:' && ['localhost','127.0.0.1'].includes(callback.hostname))) googleFormOrigin = callback.origin;
+} catch { /* Google no configurado. */ }
+
 // Asegurar directorio data y archivo de almacenamiento inicial
 if (!persistence && !fs.existsSync(path.join(ROOT_DIR, 'data'))) {
   fs.mkdirSync(path.join(ROOT_DIR, 'data'), { recursive: true });
@@ -290,7 +297,7 @@ function aplicarCabecerasSeguridad(res) {
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'self' https://arena.ai https://*.arena.ai https://*.e2b.app",
-    "form-action 'self'"
+    `form-action 'self'${googleFormOrigin ? " " + googleFormOrigin + " https://accounts.google.com" : ""}`
   ].join('; '));
 }
 
@@ -411,12 +418,19 @@ const server = http.createServer(async (req, res) => {
   if (origen) {
     let permitido = false;
     try { const o = new URL(origen); permitido = ['http:', 'https:'].includes(o.protocol) && o.host === req.headers.host; } catch {}
-    if (!permitido) {
+    // Excepción de navegación (NO CORS): transportar un borrador a /google/start
+    // no autentica ni registra nada; después sigue la verificación PKCE y la confirmación.
+    const draftNavigation = req.url === '/api/google/start' && req.method === 'POST' &&
+      req.headers['sec-fetch-mode'] === 'navigate' && ['document', 'iframe'].includes(req.headers['sec-fetch-dest']) &&
+      String(req.headers['content-type'] || '').startsWith('application/x-www-form-urlencoded');
+    if (!permitido && !draftNavigation) {
       res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: false, error: 'Origen no autorizado.' })); return;
     }
-    res.setHeader('Access-Control-Allow-Origin', origen);
-    res.setHeader('Vary', 'Origin');
+    if (permitido) {
+      res.setHeader('Access-Control-Allow-Origin', origen);
+      res.setHeader('Vary', 'Origin');
+    }
   }
   const methods = 'GET, HEAD, POST, PATCH, DELETE, OPTIONS';
   res.setHeader('Access-Control-Allow-Methods', methods);

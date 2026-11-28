@@ -782,3 +782,6 @@ html[data-movimiento="reducido"] :is(.guided-home, #home-hero, #login-card) * {
 #home-hero .stage__controls {
   transform: none;
 }
+
+/* Ocultar la intro desde el primer render del retorno, antes de cargar los módulos. */
+html[data-access-return] #splash { visibility:hidden; pointer-events:none; }

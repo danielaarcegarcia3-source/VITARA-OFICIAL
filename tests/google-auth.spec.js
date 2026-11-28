@@ -275,3 +275,52 @@ test("backend integra identidad del proveedor simulado: recuperación, rotación
 });
 
  test('inicio desde preview redirige al dominio del callback antes de crear cookies',async()=>{const auth=createGoogleAuth({env});const res=response();const request=req('/api/google/start');request.headers.host='preview.example.test';await auth.handle(request,res,new URL('https://preview.example.test/api/google/start'));expect(res.headers.Location).toBe('https://vitara.example.test/api/google/start');expect(res.headers['Set-Cookie']).toBeUndefined();});
+
+test('POST de acceso conserva borrador firmado, acotado y de un solo consumo, nunca una identidad', async () => {
+  const { Readable } = await import('node:stream');
+  let time = Date.now();
+  const auth = createGoogleAuth({ env, now: () => time });
+  async function post(fields, type = 'application/x-www-form-urlencoded') {
+    const request = Readable.from([new URLSearchParams(fields).toString()]);
+    Object.assign(request, { method: 'POST', headers: { 'content-type': type, host: 'vitara.example.test' }, socket: { remoteAddress: 'draft-test' } });
+    const res = response();
+    await auth.handle(request, res, new URL('https://vitara.example.test/api/google/start'));
+    return res;
+  }
+  const start = await post({ nombre: 'Mi alias', email: 'sinverificar@gmail.com', rol: 'ADMIN', sync: 'true', privacyOpen: 'true', verified: 'true', sub: 'inventado' });
+  expect(start.status).toBe(303);
+  const draftCookie = start.headers['Set-Cookie'][1];
+  expect(draftCookie).toContain('HttpOnly; SameSite=Lax');
+  expect(draftCookie).toContain('Max-Age=600; Secure');
+  const cookie = draftCookie.split(';')[0];
+  const session = await invoke(auth, '/api/google/session', cookie);
+  const data = JSON.parse(session.body);
+  expect(data.startUrl).toBe('https://vitara.example.test/api/google/start');
+  expect(data.draft).toMatchObject({ nombre: 'Mi alias', email: 'sinverificar@gmail.com', rol: 'CIU', sync: true, resume: true });
+  expect(data.identity).toBeNull();
+  expect(data.draft.verified).toBeUndefined();
+  expect(session.headers['Set-Cookie']).toContain('Max-Age=0');
+  expect(auth.readIdentity(req('/', cookie.replace('vitara_google_draft=', 'vitara_google_identity=')))).toBeNull();
+  expect(JSON.parse((await invoke(auth, '/api/google/session', cookie + 'altered')).body).draft).toBeNull();
+  time += 600001;
+  expect(JSON.parse((await invoke(auth, '/api/google/session', cookie)).body).draft).toBeNull();
+  expect((await post({ nombre: 'a'.repeat(5000) })).status).toBe(413);
+  expect((await post({}, 'application/json')).status).toBe(415);
+});
+
+test('un reintento fallido no borra una identidad Google anterior válida', async () => {
+  let fail = false;
+  const auth = createGoogleAuth({ env, fetcher: async url => {
+    if (fail) throw new Error('Proveedor no disponible');
+    return { ok: true, json: async () => url.endsWith('/token') ? { access_token: 'fixture-token' } : { sub: 'fixture-sub', email: 'fixture@gmail.com', email_verified: true, name: 'Cuenta anterior' } };
+  } });
+  const first = await invoke(auth, '/api/google/start');
+  const finish = await invoke(auth, '/api/google/callback?code=fixture&state=' + new URL(first.headers.Location).searchParams.get('state'), first.headers['Set-Cookie'].split(';')[0]);
+  const identity = finish.headers['Set-Cookie'][1].split(';')[0];
+  fail = true;
+  const retry = await invoke(auth, '/api/google/start', identity);
+  const failed = await invoke(auth, '/api/google/callback?code=fixture&state=' + new URL(retry.headers.Location).searchParams.get('state'), identity + '; ' + retry.headers['Set-Cookie'].split(';')[0]);
+  expect(failed.headers.Location).toBe('/?google=no_conectado');
+  expect(failed.headers['Set-Cookie']).not.toContain('vitara_google_identity');
+  expect(auth.readIdentity(req('/', identity)).email).toBe('fixture@gmail.com');
+});

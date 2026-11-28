@@ -6,6 +6,7 @@
   if (!V) return;
   const access = $('#access'), app = $('#app'), form = $('#access-form');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const readSession = key => { try { return sessionStorage.getItem(key); } catch { return null; } };
   let splashTimer, introFrame;
   const INTRO_DURATION = 9000;
   const video=$('#access-video');
@@ -18,18 +19,20 @@
   new MutationObserver(syncVideo).observe(document.documentElement,{attributes:true,attributeFilter:['data-movimiento']});
   function fillAccessProfile() {
     const profile = V.store.get('g3.perfil', {});
-    $('#access-name').value = $('#access-name').value || sessionStorage.getItem('vitara.access.alias') || window.VitaraGoogleIdentity?.nombre || profile?.nombre || '';
-    $('#access-email').value = window.VitaraGoogleIdentity?.email || '';
+    const draft = window.VitaraAccessDraft?.read();
+    $('#access-name').value = $('#access-name').value || draft?.nombre || readSession('vitara.access.alias') || window.VitaraGoogleIdentity?.nombre || profile?.nombre || '';
+    $('#access-email').value = window.VitaraGoogleIdentity?.email || draft?.email || $('#access-email').value || '';
 
-    $('#access-sync').checked = !!V.store.get('vitara.participant.token', '');
+    $('#access-sync').checked = draft ? draft.sync : !!V.store.get('vitara.participant.token', '');
     $('#access-email').required = $('#access-sync').checked;
-    const savedRole = sessionStorage.getItem('vitara.access.role') || profile?.rol;
+    const savedRole = draft?.rol || readSession('vitara.access.role') || profile?.rol;
     $('#access-role').value = ['CIU', 'POSTA', 'AGC'].includes(savedRole) ? savedRole : 'CIU';
   }
   function welcome() {
     cancelAnimationFrame(introFrame);
     clearTimeout(splashTimer);
     $('#splash').hidden = true;
+    delete document.documentElement.dataset.accessReturn;
     $('#login-card').hidden = false;
     fillAccessProfile();
     $('#access-name').focus({ preventScroll: true });
@@ -49,9 +52,9 @@
     title.replaceChildren(document.createTextNode(`Bienvenido${profile?.nombre ? ', ' + profile.nombre : ' a VITARA'}`));
 
   }
-  $('#access-role').addEventListener('change', event => sessionStorage.setItem('vitara.access.role', event.target.value));
+  $('#access-role').addEventListener('change', event => { try { sessionStorage.setItem('vitara.access.role', event.target.value); } catch { /* Borrador en memoria. */ } });
   function enter() {
-    sessionStorage.removeItem('vitara.access.role');
+    window.VitaraAccessDraft?.clear();
     access.hidden = true;
     app.inert = false;
     document.body.classList.remove('access-locked');
@@ -62,9 +65,10 @@
     $('#viewport').focus({ preventScroll: true });
   }
   $('#splash-skip').addEventListener('click', welcome);
-  // La identidad prepara los campos; no salta la intro ni reabre una sesión ya iniciada.
+  // Una visita nueva conserva la intro. Solo el retorno OAuth/borrador vuelve al formulario.
   window.addEventListener('vitara:google-ready', () => { if (!access.hidden) fillAccessProfile(); });
-  scheduleIntro();
+  if (window.VitaraAccessDraft?.returning) welcome();
+  else scheduleIntro();
   window.addEventListener('vitara:welcome-replay', () => {
     clearTimeout(splashTimer); $('#login-card').hidden = true; $('#splash').hidden = false;
     $('#splash-skip').focus({ preventScroll: true });
@@ -94,9 +98,12 @@
   });
   $('#access-name').addEventListener('input', event => event.target.setCustomValidity(''));
   window.addEventListener('vitara:logout', () => {
+    window.VitaraAccessDraft?.clear();
     const profile = V.store.get('g3.perfil', {}) || {};
     delete profile.nombre;delete profile.email;delete profile.emailVerified;
     $('#access-name').value = '';
+    $('#access-email').value = '';
+    $('#access-sync').checked = false;
     $('#access-email').readOnly=false;
     V.store.set('g3.perfil', profile);
     app.inert = true;
