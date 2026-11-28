@@ -1,5 +1,5 @@
 /**
- * vitara-home.js — hélice de ADN 3D, exploración de componentes reales del modelo y su relación educativa con medicamentos.
+ * vitara-home.js — hélice de ADN 3D, exploración de componentes reales del modelo y su relación educativa con genética y salud.
  * Usa exclusivamente el GLB real; conserva información accesible si WebGL falla.
  */
 (function () {
@@ -16,13 +16,10 @@
       mechanism:
         "La adenina es una base nitrogenada del ADN. En la doble hélice se empareja con la timina. La secuencia de bases participa en el almacenamiento de información genética.",
       clinical:
-        "Algunos cambios en la secuencia pueden influir en cómo el organismo responde a ciertos medicamentos. Esta forma 3D no identifica variantes ni permite elegir un tratamiento.",
+        "La complementariedad A–T permite que una hebra sirva de molde al copiar el ADN. Copiar y reparar la secuencia ayuda a conservar la información que las células necesitan; una letra aislada no determina tu salud.",
       color: "#ff9f78",
-      view: "buscar",
-      query: "",
-      link: "Explorar medicamentos",
       source:
-        "NHGRI · conceptos de ADN y farmacogenómica. Clasificación visual según los nombres de componentes del modelo original.",
+        "NHGRI · glosario de ADN, nucleótidos, transcripción y epigenética. Clasificación visual según los nombres de componentes del modelo original.",
       note: "Punto anclado a un vértice de una malla identificada por su nombre en el archivo. Colores educativos, no identificación atómica certificada, diagnóstico ni recomendación terapéutica.",
     },
     {
@@ -33,13 +30,10 @@
       mechanism:
         "La timina es una base del ADN y forma pares con la adenina. Un nucleótido no es solo una base: también contiene desoxirribosa y fosfato.",
       clinical:
-        "El principio activo de un medicamento no se deduce de una base del ADN. Para consultar medicamentos, utiliza nombre, concentración y forma farmacéutica, no los colores de esta molécula.",
+        "La timina permite distinguir el ADN del ARN, que normalmente usa uracilo en su lugar. Esta diferencia ayuda a entender cómo la información del ADN se transcribe a ARN antes de producir muchas de las proteínas de las células.",
       color: "#f3d46f",
-      view: "buscar",
-      query: "",
-      link: "Explorar medicamentos",
       source:
-        "NHGRI · conceptos de ADN y farmacogenómica. Clasificación visual según los nombres de componentes del modelo original.",
+        "NHGRI · glosario de ADN, nucleótidos, transcripción y epigenética. Clasificación visual según los nombres de componentes del modelo original.",
       note: "Punto anclado a un vértice de una malla identificada por su nombre en el archivo. Colores educativos, no identificación atómica certificada, diagnóstico ni recomendación terapéutica.",
     },
     {
@@ -50,13 +44,10 @@
       mechanism:
         "La citosina es una base nitrogenada que se empareja con la guanina. El emparejamiento complementario contribuye a la organización de la doble hélice.",
       clinical:
-        "La genética es solo uno de los factores que pueden influir en la respuesta a medicamentos. No todos los medicamentos actúan sobre el ADN y este modelo no representa una diana farmacológica.",
+        "La citosina puede llevar marcas químicas, como la metilación, que participan en regular la actividad de los genes sin cambiar el orden de las letras. Eso forma parte de la epigenética: no es un diagnóstico ni un destino inevitable.",
       color: "#74bbff",
-      view: "buscar",
-      query: "",
-      link: "Explorar medicamentos",
       source:
-        "NHGRI · conceptos de ADN y farmacogenómica. Clasificación visual según los nombres de componentes del modelo original.",
+        "NHGRI · glosario de ADN, nucleótidos, transcripción y epigenética. Clasificación visual según los nombres de componentes del modelo original.",
       note: "Punto anclado a un vértice de una malla identificada por su nombre en el archivo. Colores educativos, no identificación atómica certificada, diagnóstico ni recomendación terapéutica.",
     },
     {
@@ -67,13 +58,10 @@
       mechanism:
         "La guanina se empareja con la citosina. Es el orden de las bases, y no una base aislada, lo que permite codificar información genética.",
       clinical:
-        "Una prueba farmacogenética requiere indicación e interpretación profesional cuando corresponde. El visor no analiza tu ADN ni sustituye una evaluación clínica.",
+        "Leer la secuencia incluye identificar dónde aparece cada guanina junto con las otras bases. Algunas variantes genéticas tienen relevancia para la salud y otras no; su interpretación requiere contexto y profesionales, no observar una base del modelo.",
       color: "#b6a0ff",
-      view: "buscar",
-      query: "",
-      link: "Explorar medicamentos",
       source:
-        "NHGRI · conceptos de ADN y farmacogenómica. Clasificación visual según los nombres de componentes del modelo original.",
+        "NHGRI · glosario de ADN, nucleótidos, transcripción y epigenética. Clasificación visual según los nombres de componentes del modelo original.",
       note: "Punto anclado a un vértice de una malla identificada por su nombre en el archivo. Colores educativos, no identificación atómica certificada, diagnóstico ni recomendación terapéutica.",
     },
     {
@@ -84,13 +72,10 @@
       mechanism:
         "La desoxirribosa es un azúcar de cinco carbonos. Junto con el fosfato forma el esqueleto de cada cadena y se une a una base para formar parte de un nucleótido.",
       clinical:
-        "Comprender la estructura ayuda a distinguir información científica de una promesa comercial. Una representación de ADN no demuestra que un producto sea eficaz o seguro.",
+        "Este azúcar mantiene las bases unidas al esqueleto de la hebra. A diferencia de la ribosa del ARN, tiene un oxígeno menos en el carbono 2′. Esa diferencia química contribuye a la estabilidad del ADN como almacén de información; no se refiere al azúcar que comes ni a la glucosa en sangre.",
       color: "#6fe0bf",
-      view: "fuentes",
-      query: "",
-      link: "Revisar fuentes",
       source:
-        "NHGRI · conceptos de ADN y farmacogenómica. Clasificación visual según los nombres de componentes del modelo original.",
+        "NHGRI · glosario de ADN, nucleótidos, transcripción y epigenética. Clasificación visual según los nombres de componentes del modelo original.",
       note: "Punto anclado a un vértice de una malla identificada por su nombre en el archivo. Colores educativos, no identificación atómica certificada, diagnóstico ni recomendación terapéutica.",
     },
     {
@@ -101,13 +86,10 @@
       mechanism:
         "Los grupos fosfato enlazan azúcares consecutivos mediante enlaces fosfodiéster. Azúcar, fosfato y base constituyen las partes de un nucleótido.",
       clinical:
-        "El acceso seguro a medicamentos necesita información trazable: fuente, fecha y confirmación de disponibilidad. La estructura molecular no informa sobre existencias en una farmacia.",
+        "Los enlaces azúcar–fosfato dan continuidad a la secuencia. Cuando una hebra sufre una rotura, los mecanismos celulares de reparación actúan sobre esa estructura. Entenderla ayuda a comprender la reparación del ADN, no a recomendar suplementos de fosfato.",
       color: "#f59fce",
-      view: "fuentes",
-      query: "",
-      link: "Revisar fuentes",
       source:
-        "NHGRI · conceptos de ADN y farmacogenómica. Clasificación visual según los nombres de componentes del modelo original.",
+        "NHGRI · glosario de ADN, nucleótidos, transcripción y epigenética. Clasificación visual según los nombres de componentes del modelo original.",
       note: "Punto anclado a un vértice de una malla identificada por su nombre en el archivo. Colores educativos, no identificación atómica certificada, diagnóstico ni recomendación terapéutica.",
     },
   ];
@@ -174,22 +156,13 @@
       <div class="dna-panel__body">
         <div class="dna-structure" style="--component-color:${t.color}"><strong>${t.n} / ${t.label}</strong><span>${STRUCTURE[id][0]}</span><p>${STRUCTURE[id][1]}</p><small>El color resaltado corresponde al componente seleccionado en el archivo 3D; no identifica un medicamento. Los puntos son ejemplos de cada tipo de componente, no un único par de bases entre sí.</small></div>
         <div><p class="dna-panel__k">Qué conviene saber</p><p>${t.mechanism}</p></div>
-        <div><p class="dna-panel__k">Relación con medicamentos y acceso</p><p>${t.clinical}</p></div>
-        <div class="dna-panel__actions"><button class="btn btn--primary btn--sm" type="button" data-dna-go="${t.view}" data-dna-query="${t.query}">${t.link} ↗</button></div><p class="source">${t.source} <a href="https://www.genome.gov/es" target="_blank" rel="noopener noreferrer">NHGRI · información genética ↗</a></p>
+        <div><p class="dna-panel__k">De la estructura a la salud</p><p>${t.clinical}</p></div>
+        <p class="source">${t.source} <a href="https://www.genome.gov/es/genetics-glossary" target="_blank" rel="noopener noreferrer">Leer el glosario de genética del NHGRI ↗</a></p>
         <p class="dna-panel__note">${t.note}</p>
       </div>`;
     panel.hidden = false;
     hero.classList.add("is-panel");
     $("#dna-panel-close")?.addEventListener("click", cerrarPanel);
-    panel.querySelectorAll("[data-dna-go]").forEach((b) => {
-      b.addEventListener("click", () => {
-        window.dispatchEvent(
-          new CustomEvent("vitara:go", {
-            detail: { view: b.dataset.dnaGo, query: b.dataset.dnaQuery },
-          }),
-        );
-      });
-    });
     // En pantallas estrechas, bajamos suavemente hasta el panel.
     if (window.matchMedia("(max-width: 1180px)").matches) {
       setTimeout(

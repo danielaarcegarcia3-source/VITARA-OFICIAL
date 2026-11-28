@@ -512,26 +512,18 @@ html[data-contraste="alto"]
 .guided-area-grid>button:nth-child(1) { background:#f9d0bf; }
 .guided-area-grid>button:nth-child(2) { background:#f7edbb; }
 .guided-area-grid>button:nth-child(3) { background:#cceaf0; }
-#rail :is(.rail__link,.rail-area summary,.navigation-all), .btn, .journey-cta, .journey-tabs button, .clinical-chapter, .guided-area-grid>button, .supply-planner button { transition:background .22s,color .22s,transform .22s,box-shadow .22s; }
+#rail :is(.rail__link,.rail-area summary,.navigation-all), .btn, .journey-cta, .journey-tabs button, .clinical-chapter, .guided-area-grid>button, .personal-actions button { transition:background .22s,color .22s,transform .22s,box-shadow .22s; }
 #rail .rail-area:nth-of-type(3n+1) { --hover-color:#f9c8b8; }
 #rail .rail-area:nth-of-type(3n+2) { --hover-color:#f7e9a9; }
 #rail .rail-area:nth-of-type(3n) { --hover-color:#c7e8f0; }
 #rail :is(.rail__link,.rail-area summary,.navigation-all):is(:hover,:focus-visible) { background:var(--hover-color,#c7e8f0); color:#173f42; transform:translateX(3px); border-radius:7px 18px 7px 7px; box-shadow:inset 3px 0 #326e65; }
 #rail .rail-area summary { padding:14px 8px; }
-:is(.btn,.journey-cta,.journey-tabs button,.clinical-chapter,.guided-area-grid>button,.supply-planner button):is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:0 7px 0 #234d4220; }
+:is(.btn,.journey-cta,.journey-tabs button,.clinical-chapter,.guided-area-grid>button,.personal-actions button):is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:0 7px 0 #234d4220; }
 .btn--primary:is(:hover,:focus-visible), .journey-cta:is(:hover,:focus-visible) { background:#f6c4b2 !important; color:#183e3c !important; border-color:#c18470 !important; }
 .btn--ghost:is(:hover,:focus-visible) { background:#cceaf0 !important; color:#183e3c !important; }
 .journey-tabs button:is(:hover,:focus-visible) { background:#f7edbb; }
-.supply-planner { padding:clamp(20px,4vw,42px); background:#d2eaf0; border-radius:8px 48px 8px 8px; color:#204c4c; }
-.supply-planner h2 { font:400 clamp(28px,3.4vw,44px)/1.12 Georgia,serif; margin:12px 0; }
-.supply-planner>p { max-width:75ch; line-height:1.8; }
-.supply-fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:24px 0; }
-.supply-fields label { display:grid; gap:8px; font-size:12px; }
-.supply-fields input { min-width:0; width:100%; box-sizing:border-box; padding:12px; border:1px solid #8db5b8; background:#fffdf6; border-radius:8px; color:#204c4c; }
-.supply-planner output { display:block; padding:18px; background:#fff7d3; border-radius:12px; line-height:1.7; margin-bottom:18px; }
-.supply-planner button { padding:13px 18px; border:1px solid #6b9e93; background:#f8cdbb; border-radius:8px 22px 8px 8px; color:#204c4c; }
-@media(max-width:700px) { .supply-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } #home-hero .home-copy h1 { font-size:39px; } }
-@media(prefers-reduced-motion:reduce) { #rail *, .supply-planner *, .btn, .journey-tabs button { transition:none !important; transform:none !important; } }
+@media(max-width:700px) { #home-hero .home-copy h1 { font-size:39px; } }
+@media(prefers-reduced-motion:reduce) { #rail *, .personal-actions *, .btn, .journey-tabs button { transition:none !important; transform:none !important; } }
 #home-title em.resalta { color:#b65f49; -webkit-text-fill-color:#b65f49; background:none; font-family:Georgia,serif; }
 #home-hero > .pulse-stack { order:4; width:100%; }
 @media(min-width:1101px) {
@@ -583,7 +575,6 @@ html[data-contraste="alto"]
 #login-card #access-role { width:100%; margin-top:5px; padding:10px 12px; cursor:pointer; }
 #access-role-hint { color:#587365; font-size:11px; line-height:1.6; margin:7px 0 13px; }
 #login-card #access-role:focus-visible { outline:3px solid #91cddd; outline-offset:2px; }
-.supply-planner[hidden] { display:none !important; }
 .supply-fields select { min-width:0; width:100%; box-sizing:border-box; padding:12px; border:1px solid #8db5b8; background:#fffdf6; border-radius:8px; color:#204c4c; }
 .supply-steps { padding-left:22px; line-height:1.9; max-width:80ch; }
 .supply-limits { font-size:12px; line-height:1.8; margin-top:18px; }

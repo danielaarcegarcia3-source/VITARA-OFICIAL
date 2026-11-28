@@ -18,7 +18,7 @@
 | 05:40–06:30 | Dharma contextualiza; Daniela muestra | Perú: 24 departamentos y Callao; fuente y fecha |
 | 06:30–07:20 | Daniela muestra; Dharma interpreta | La Libertad: reporte regional, no stock en vivo |
 | 07:20–07:45 | Zoe habla; Daniela hace clics | Adultos mayores y texto grande |
-| 07:45–09:00 | Daniela; Dharma conecta la utilidad | Gestión: 4 cajas, uso semanal 10, diferencia 6 |
+| 07:45–09:00 | Daniela; Dharma conecta la utilidad | Mi próxima gestión: canal, fecha, calendario y estado personal |
 | 09:00–09:45 | Daniela envía; Dharma enlaza | Caso del equipo en vivo; guardar código, sin espera colectiva |
 | 09:45–10:00 | Rafael | Tres comprobaciones del caso, sin jerga |
 | 10:00–11:00 | Daniela; Dharma explica el alcance | Panel privado → respuesta de ensayo → seguimiento |
@@ -157,28 +157,29 @@
 **Zoe · 25 s:**
 > La información también debe ser fácil de leer. Aquí vemos la opción Adultos mayores y el texto grande. La persona elige lo que le ayuda y puede cambiarlo después. No necesita dar su edad exacta. Esta opción facilita la lectura, aunque todavía debemos probarla con más personas.
 
-## 07:45–09:00 · Gestión: una necesidad sencilla
+## 07:45–09:00 · De la información a una gestión personal
 
 **Dharma:**
-> Hasta aquí vimos cómo orientarse. Para quien organiza recursos, también importa poder expresar con claridad qué le falta.
+> Encontrar un canal es un primer paso. También necesitamos que la gestión no se pierda cuando cerramos la página.
 
-[Daniela cambia a Gestión. Introduce Guantes de examen / Cajas / Tengo 4 / Usaré 10. Pulsa Ver si alcanza.]
+[Daniela vuelve a Inicio, abre Mi próxima gestión, elige Consultar mi afiliación al SIS y muestra el enlace sin introducir documentos. Elige una fecha futura y guarda.]
 
 **Daniela:**
-> Aquí aparece el plan de siete días. Introduzco cuatro cajas disponibles y diez de uso previsto: faltarían seis.
+> Aquí elijo qué necesito hacer y cuándo quiero retomarlo. Puedo abrir el canal oficial y guardar mi próximo paso. No escribimos diagnósticos ni documentos: solo el tipo de gestión y su fecha.
 >
-> El cálculo es el uso previsto menos lo que tengo, con mínimo cero. No consulta el inventario de un hospital; utiliza los valores que acabo de ingresar.
->
-> Ahora preparo la consulta. Se conservan cantidad y unidad, pero aún reviso la sede y la pregunta antes de confirmar.
+> También puedo descargar este archivo e importarlo en mi calendario. VITARA no me envía una alerta automática ni agenda una cita; el aviso depende del calendario donde lo importe.
+
+[Descargar .ics. Mostrar el selector de estado y la opción Borrar; no marcar una atención ficticia como resuelta.]
 
 **Dharma:**
-> Es una ayuda para formular la necesidad, no una compra ni una reserva. La decisión de enviar sigue en manos de la persona.
+> El seguimiento lo lleva la persona: puede indicar que sigue pendiente, que ya contactó o que lo resolvió. No es una confirmación del servicio.
 
-[Daniela deja preparado el caso del equipo para enviarlo en el siguiente tramo. No llamarlo optimización de cadena de suministro.]
+**Daniela:**
+> Queda solo en este navegador y se puede borrar. Para una consulta de recurso, además tenemos el circuito del operador. Ahora voy a demostrarlo con un caso de ensayo.
 
 ## 09:00–10:00 · Daniela envía el caso en vivo
 
-[No dar instrucciones colectivas ni esperar al público. Daniela usa el borrador del equipo: Guantes de examen — ensayo, 6 cajas, alias Equipo VITARA. Datos de ensayo, sin información médica.]
+[Daniela abre Solicitudes y completa manualmente el caso; no proviene de una calculadora. No dar instrucciones colectivas ni esperar al público. Caso del equipo: Guantes de examen — ensayo, 6 cajas, alias Equipo VITARA. Datos de ensayo, sin información médica.]
 
 **Daniela:**
 > Voy a completar el caso desde esta sesión. El recurso dice «Guantes de examen — ensayo», la cantidad es seis cajas y el alias es «Equipo VITARA». Reviso y confirmo el envío.
@@ -332,7 +333,7 @@ No exportar el listado de perfiles para mostrarlo al jurado. Si se usa un respal
 | Criterio (0–4) | Evidencia que verá el jurado | Evitar |
 |---|---|---|
 | 1. Problemática y ODS | INEI con denominador/periodo, beneficiarios, objetivo concreto, ODS 3 principal | Convertir el dato en causalidad o afirmar que resolvemos la infraestructura física |
-| 2. Pertinencia e innovación | Dato con límites → consulta trazable; plan semanal solo para Gestión; personalización por experiencia/público | Presentar una galería 3D como la solución logística o una resta como optimizador |
+| 2. Pertinencia e innovación | Dato con límites → consulta trazable; gestión personal con calendario y estado local; personalización por experiencia/público | Presentar una galería 3D como la solución logística o una resta como optimizador |
 | 3. Funcionamiento tecnológico | Caso real de ensayo enviado por Daniela, mismo servidor/panel, respuesta y recuperación; público opcional en paralelo; almacenamiento y alternativa local | Capturas preparadas haciéndolas pasar por acciones en vivo, SSE = personas, cloud = local |
 | 4. Diseño, UX y accesibilidad | Selección de experiencia/público, simplificación semanal, foco visible, texto ampliable, menú progresivo | Afirmar cumplimiento WCAG o accesibilidad universal sin evaluación |
 | 5. Comunicación y equipo | Daniela demuestra y explica el código; Dharma articula la propuesta; Zoe/Rafael aportan frases sencillas y ensayadas | Rafael/Zoe solo saludando; memorizar funciones que no pueden demostrar |
@@ -346,7 +347,7 @@ Rúbrica no otorga puntos automáticamente por cantidad de pruebas o pantallas. 
 - **¿Qué almacena?** Consultas, estados/respuestas y, solo con consentimiento, perfiles/actividad permitida. No guardamos mensajes del orientador ni pedimos información clínica. El servidor y el alojamiento pueden tener registros técnicos; no prometemos anonimato absoluto.
 - **¿Para qué sirven el ADN y los modelos?** Para exploración educativa. Los componentes tienen correspondencia estructural; no diagnostican ni indican tratamientos.
 - **¿Gestión es administrador?** No. Es una prioridad de contenido. Administración exige autenticación y permisos separados.
-- **¿Cómo funciona el plan semanal?** Uso previsto menos existencias, mínimo cero. Ejemplo 10−4=6 cajas. Es una estimación declarada que prepara una consulta, no una compra ni una distribución automática.
+- **¿El recordatorio agenda una cita o envía avisos?** No. Guardamos una gestión local y descargamos un .ics que la persona importa en su calendario. El calendario gestiona el aviso según sus ajustes. No se vincula a Google ni confirma atención; puede borrarse.
 - **¿Qué cambia por edad?** La orientación elegida y la lectura disponible; no hay perfilado automático de Google ni recomendaciones clínicas por edad. Seleccionamos el público al que se dirige la orientación, no una fecha de nacimiento.
 - **¿Usaron IA?** Arena se utilizó como apoyo de desarrollo, junto con revisión y pruebas del equipo. El orientador local no se presenta como un médico ni como IA general conectada. No atribuir capacidades de un proveedor no configurado.
 - **¿Es gratis?** La implementación no requiere licencias pagadas; usamos modalidades gratuitas verificadas por el equipo. Los planes externos tienen límites y deben revisarse; la alternativa local no contrata un servicio.
@@ -357,7 +358,7 @@ Rúbrica no otorga puntos automáticamente por cantidad de pruebas o pantallas. 
 |---|---|---|
 | HTML | Lenguaje de marcado que estructura el contenido; no es el motor de las interacciones | Formularios, títulos y etiquetas de campos |
 | CSS | Reglas de presentación y adaptación de tamaños | Distribución móvil, colores, hovers y texto legible |
-| JavaScript | Lenguaje de programación de las interacciones; también se ejecuta en servidor mediante Node.js | Filtros, cálculo semanal y envío del formulario |
+| JavaScript | Lenguaje de programación de las interacciones; también se ejecuta en servidor mediante Node.js | Filtros, gestiones personales y envío del formulario |
 | Frontend / backend | Interfaz del navegador / lógica y permisos del servidor | Visitante prepara consulta; servidor la valida y guarda |
 | Three.js | Biblioteca JavaScript para gráficos 3D | Giro y selección de componentes del ADN; no crea automáticamente el GLB |
 | Node.js | Entorno de ejecución, no un lenguaje aparte | Servidor HTTP y rutas de la API |
@@ -377,4 +378,4 @@ No llamar a HTML/CSS «los tres lenguajes de programación» junto a JavaScript,
 3. «Rubrica_para_Code_Battle (1).pdf», 1 página, entregado por el equipo: cinco criterios, máximo 20 puntos por jurado.
 4. «Consigna Oficial Code Battle — Concurso final 2026», entregada por el equipo: demostración pública/local, privacidad, costo cero, pruebas y exposición de cuatro integrantes.
 5. «Documentación técnica Vitara.pdf», 11 páginas, entregada por el equipo: antecedente conceptual; correcciones de alcance en DOCUMENTACION-DEMO-VIGENTE.md.
-6. Código de esta versión: server.mjs, server-services.mjs, server-persistence.mjs, google-auth.mjs, vitara-requests.js, abastecimiento.js y tests/. La rúbrica y los PDF no reemplazan comprobar la versión desplegada.
+6. Código de esta versión: server.mjs, server-services.mjs, server-persistence.mjs, google-auth.mjs, vitara-requests.js, gestion-personal.js, descubrir.js y tests/. La rúbrica y los PDF no reemplazan comprobar la versión desplegada.

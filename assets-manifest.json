@@ -90,7 +90,11 @@
       "assets/devices/monitor.png",
       "assets/devices/ultrasound.png",
       "assets/devices/infusion.png",
-      "assets/devices/defibrillator.png"
+      "assets/devices/defibrillator.png",
+      "assets/devices/oximeter.png",
+      "assets/devices/ecg.png",
+      "assets/devices/autoclave.png",
+      "assets/devices/oxygen.png"
     ],
     "welcomeReference": "assets/welcome/globo-referencia.png",
     "medicationFraming": "assets/illustrations/medicamentos-encuadrado.png"

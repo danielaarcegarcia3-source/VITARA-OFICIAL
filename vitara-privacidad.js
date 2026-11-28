@@ -93,7 +93,7 @@
       ? `${claves.length} registro${claves.length === 1 ? '' : 's'} local${claves.length === 1 ? '' : 'es'} · ${formatearBytes(bytes)}`
       : 'Sin datos guardados en este dispositivo';
     detalle.textContent = claves.length
-      ? `Preferencias de accesibilidad, perfil local, ${nBusquedas} búsqueda${nBusquedas === 1 ? '' : 's'} reciente${nBusquedas === 1 ? '' : 's'} e ${nInter} interacción${nInter === 1 ? '' : 'es'} de navegación. Puedes exportarlo o borrarlo aquí mismo.`
+      ? `Preferencias de accesibilidad, perfil local, ${nBusquedas} búsqueda${nBusquedas === 1 ? '' : 's'} reciente${nBusquedas === 1 ? '' : 's'} e ${nInter} interacción${nInter === 1 ? '' : 'es'} de navegación. También puede haber gestiones personales con fecha, guardadas solo en este navegador y no vinculadas a Google. Puedes exportarlo o borrarlo aquí mismo.`
       : 'Cuando personalices tu perfil, busques un recurso o guardes un código de seguimiento aparecerán aquí.';
     if (codigos) {
       const partes = [];

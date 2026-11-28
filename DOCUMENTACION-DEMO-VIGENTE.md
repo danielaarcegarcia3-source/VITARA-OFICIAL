@@ -19,26 +19,32 @@ Este documento actualiza el alcance del PDF «Documentación técnica Vitara.pdf
 | Asistente virtual | Orientador local con respuestas delimitadas; integración externa opcional si se configura | Médico virtual, diagnóstico o IA general activa sin proveedor |
 | Mapa inteligente | Geometría de 24 departamentos y Callao; 12 provincias de La Libertad; referencias documentales | 25 departamentos, cobertura uniforme, citas o existencia actual de recursos |
 | Coordinación de consultas remotas | Canales oficiales y solicitudes al operador con código | Agendamiento, confirmación/reprogramación de consultas médicas, videollamadas propias |
-| Optimización de rutas de distribución | **No hay optimizador de rutas.** Plan semanal de recursos declarado, solo en Gestión | Despachos, cálculo de recorridos, compras o traslados automáticos |
+| Optimización de rutas de distribución | **No hay optimizador de rutas.** Se retiró la calculadora semanal; hay gestiones personales locales y consultas al operador | Despachos, cálculo de recorridos, compras o traslados automáticos |
 | Análisis de necesidades comunitarias | Indicadores del reporte y solicitudes recibidas, sin inferir representatividad de una muestra de ensayo | Prevalencia real o cobertura poblacional derivada de siete visitantes |
 | Notificaciones centralizadas | Avisos locales y actualizaciones SSE del sistema | Alertas epidemiológicas oficiales actualizadas automáticamente |
 | Modelos creados en Blender | Se usan GLB originales de terceros con autoría/licencias indicadas en CREDITOS.txt y la interfaz | Atribuir al equipo autoría de modelos descargados o decir que fueron validados clínicamente |
 
-## 3. Plan semanal simplificado — únicamente Gestión
+## 3. Mi próxima gestión — del canal al seguimiento personal
 
-Antes había cuatro entradas con consumo diario decimal, horizonte variable y un cociente de días de cobertura. Se sustituye por una tarea concreta y fija:
+Se eliminó la calculadora «¿Alcanza para esta semana?» y su módulo `abastecimiento.js`. No hay cálculo de existencias ni reposición. La nueva herramienta `gestion-personal.js` está en Inicio para las tres experiencias, después de la guía de áreas:
 
-1. Recurso y unidad logística (cajas, unidades, frascos o equipos).
-2. Cantidad que la persona declara tener.
-3. Cantidad que prevé usar en los próximos **7 días**.
+1. Elegir una gestión sin texto clínico libre: orientación en salud, afiliación SIS, derechos en salud o seguimiento de un recurso.
+2. Abrir el canal correspondiente: marcador 113, portal oficial SIS o Solicitudes VITARA. Abrir un canal **no confirma contacto ni atención**.
+3. Elegir fecha/hora futura y guardar explícitamente en ese navegador; máximo ocho gestiones, sin duplicar tipo/fecha.
+4. Descargar un recordatorio `.ics` e importarlo en el calendario elegido. Fecha/hora local flotante, duración de recordatorio 15 minutos y propuesta de aviso 15 minutos antes; el calendario decide si aplica el aviso. **No es una cita médica, no envía notificaciones desde VITARA ni mensajes a instituciones.**
+5. Marcar manualmente Pendiente / Ya contacté-sigo esperando / Resuelto por mí, o borrar. No son estados certificados por un servicio.
 
-`faltan = máximo(0, uso semanal previsto − existencias declaradas)`.
+Solo se guarda tipo, fecha, identificador aleatorio y estado bajo `vitara.personal.actions.v1`. No se solicitan nombres, síntomas, medicación, documentos ni datos de citas. Es almacenamiento del navegador compartido con quien use ese perfil; no se asocia a Google ni se sincroniza. Borrado individual o mediante Privacidad; borrar aquí no elimina copias ya importadas al calendario. Fallos de almacenamiento se muestran sin fingir guardado.
 
-Ejemplo de ensayo: **Guantes / cajas / tengo 4 / usaré 10 → faltarían 6 cajas**. Si tiene 15 y prevé usar 7, se muestra que alcanza y no se habilita una consulta de reposición. No se calculan dosis ni márgenes de seguridad. Solo enteros, sin redondeos ocultos. Si faltan más de 10 000 no se recorta la cantidad para sortear el límite del formulario.
+Esto es seguimiento administrativo personal, no triaje ni recordatorio terapéutico. En una emergencia no completar el formulario: buscar atención y usar 106 según cobertura. Los beneficios de reducir olvidos o facilitar gestiones son hipótesis a validar, no impacto medido.
 
-El botón prepara recurso, cantidad, unidad y categoría en Solicitudes. La persona revisa la sede y confirma; solo entonces se envía el POST y se obtiene un código real. El receptor es el operador de VITARA, no un hospital/MINSA conectado automáticamente. La selección Gestión hace visible la herramienta; no constituye control de acceso a datos sensibles porque el cálculo es local y no contiene inventario privado.
+### ADN y catálogo
 
-Se elimina completamente el bloque «Tu ruta», sus tareas y el botón asociado. Los históricos `vitara.tasks.*` que pudieran existir en un navegador antiguo no se muestran ni se envían; no se usan en el nuevo flujo.
+Las seis fichas del modelo relacionan cada componente con su función molecular y con genética/salud: complementariedad, transcripción, regulación, variantes, diferencia ADN/ARN y reparación. Se retiraron desvíos a stock, compras y búsqueda de medicamentos; el enlace de lectura lleva al glosario NHGRI. El GLB, sus componentes y controles se conservan. Fuente: https://www.genome.gov/es/genetics-glossary.
+
+La galería pasa de cuatro a ocho tipos de dispositivos. Nuevos: pulsioxímetro, electrocardiógrafo, autoclave y concentrador de oxígeno. Ocho referencias de fabricantes en total; los cuatro añadidos son Nonin, GE HealthCare, Tuttnauer y CAIRE. Las imágenes son ilustraciones IA genéricas y no corresponden a productos comerciales. Véase `assets/devices/README.md` para fuentes y alcance; no se verificó representación ni stock en Perú.
+
+Se mantiene retirado «Tu ruta». Los históricos `vitara.tasks.*` no se usan: las gestiones nuevas se crean explícitamente por la persona y no son una lista de navegación ni un puntaje de salud.
 
 ## 4. Arquitectura y flujo de una consulta
 

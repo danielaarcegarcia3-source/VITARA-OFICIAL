@@ -14,8 +14,8 @@
 | 05:40–06:30 | D muestra ↔ Dh | 24 departamentos + Callao; fuente/fecha ≠ cita ni stock. |
 | 06:30–07:20 | D muestra ↔ Dh | La Libertad: 339 IPRESS/92,9 %, corte 31/10/2026, si se verifica fuente. |
 | 07:20–07:45 | Zoe; D hace clics | «Adultos mayores y texto grande; podemos cambiar la elección». |
-| 07:45–09:00 | D muestra; Dh enlaza | Gestión: cajas 4 → uso semanal 10 → diferencia 6. Preparar ≠ enviar. |
-| 09:00–09:45 | Daniela envía | Guantes de examen — ensayo / 6 cajas / Equipo VITARA. Guardar código. |
+| 07:45–09:00 | D muestra; Dh enlaza | Mi próxima gestión: canal SIS → fecha futura → guardar → calendario. Estado manual, solo navegador. |
+| 09:00–09:45 | Daniela envía | Abrir Solicitudes: Guantes de examen — ensayo / 6 cajas / Equipo VITARA. Enviar y guardar código. |
 | 09:45–10:00 | Rafael | «Comprobamos confirmación, aparición en panel y recuperación con código». |
 | 10:00–11:00 | D muestra; Dh contextualiza | Panel autenticado → respuesta «Ensayo, no confirma existencias» → recuperar. |
 | 11:00–12:00 | D demuestra ↔ Dh | Resultado real del caso del equipo; recargar y recuperar. |

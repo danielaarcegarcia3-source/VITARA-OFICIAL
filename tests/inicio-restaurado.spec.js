@@ -19,16 +19,16 @@ test('experiencias visibles, título primero, ADN sin caja y modelos accesibles'
   await page.locator('[data-open-scene=hospital]').click();await expect(page.locator('#view-planos')).toHaveClass(/is-active/);
   expect(errors).toEqual([]);
 });
-test('brecha logística calcula y prepara sin enviar ni cortar cantidades; prioridades y móvil',async({page})=>{
-  let posts=0;page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/solicitudes'))posts++;});
+test('calculadora retirada; gestiones disponibles para las tres experiencias y móvil',async({page})=>{
   await page.setViewportSize({width:390,height:844});await enter(page);
-  await page.locator('#guided-role').selectOption('AGC');await expect(page.locator('#supply-role')).toContainText('gestión de recursos');
-  await page.locator('#supply-resource').fill('Guantes, cajas');await page.locator('#supply-stock').fill('4');await page.locator('#supply-weekly').fill('10');await page.locator('#supply-form [type=submit]').click();
-  await expect(page.locator('#supply-result')).toContainText('Faltarían 6 cajas');
-  await page.locator('#supply-stock').fill('100');await expect(page.locator('#supply-prepare')).toBeHidden();await page.locator('#supply-form [type=submit]').click();await expect(page.locator('#supply-result')).toContainText('Sí alcanza');await expect(page.locator('#supply-prepare')).toBeHidden();
-  await page.locator('#supply-weekly').fill('100000');await page.locator('#supply-form [type=submit]').click();await expect(page.locator('#supply-result')).toContainText('Supera el límite');await expect(page.locator('#supply-prepare')).toBeHidden();
-  await page.locator('#supply-stock').fill('4');await page.locator('#supply-weekly').fill('10');await page.locator('#supply-form [type=submit]').click();await page.locator('#supply-prepare').click();
-  await expect(page.locator('#sol-item')).toHaveValue('Guantes, cajas');await expect(page.locator('#sol-cantidad')).toHaveValue('6');await expect(page.locator('#sol-cat')).toHaveValue('otro');expect(posts).toBe(0);
+  await expect(page.locator('.supply-planner')).toHaveCount(0);
+  for(const role of ['CIU','POSTA','AGC']){
+    await page.locator('#guided-role').selectOption(role);
+    await expect(page.locator('#personal-title')).toBeVisible();
+  }
+  await page.locator('#personal-kind').selectOption('recurso');
+  await page.locator('[data-personal-open=recurso]').click();
+  await expect(page.locator('#view-solicitudes')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('Google puede iniciarse sin nombre ni correo escritos, nunca se simulan las credenciales',async({page})=>{

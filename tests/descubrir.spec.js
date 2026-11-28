@@ -5,9 +5,9 @@ async function enter(page){await page.emulateMedia({reducedMotion:'reduce'});awa
 
 test('galería IA, fichas, filtros y comparación educativa sin cotizaciones ficticias',async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));await enter(page);await page.locator('[data-view-link=tecnologia]').click();
-  await expect(page.locator('.device-card')).toHaveCount(4);
+  await expect(page.locator('.device-card')).toHaveCount(8);
   for(const img of await page.locator('.device-art img').all()) {await img.scrollIntoViewIfNeeded();await expect(img).toHaveJSProperty('complete',true);expect(await img.evaluate(el=>el.naturalWidth)).toBeGreaterThan(0);}
-  await page.locator('#device-category').selectOption('diagnostico');await expect(page.locator('.device-card')).toHaveCount(1);await expect(page.locator('.device-card')).toContainText('Ecógrafo');
+  await page.locator('#device-category').selectOption('diagnostico');await expect(page.locator('.device-card')).toHaveCount(2);await expect(page.locator('#device-gallery')).toContainText('Ecógrafo');
   await page.locator('#device-search').fill('no existe');await expect(page.locator('.device-gallery')).toContainText('No hay dispositivos');await page.locator('#device-search').clear();await page.locator('#device-category').selectOption('');
   await page.locator('[data-device-open=monitor]').first().click();await expect(page.locator('.device-dialog')).toBeVisible();await page.locator('[data-device-hotspot="2"]').click();await expect(page.locator('#device-hotspot-label')).toContainText('Soporte y movilidad');await page.locator('#device-dialog-compare').click();await page.keyboard.press('Escape');await expect(page.locator('.device-dialog')).toBeHidden();
   await page.locator('[data-device-select=ultrasound]').check();await page.locator('[data-device-select=infusion]').check();await page.locator('[data-device-select=defibrillator]').click();await expect(page.locator('[data-device-select=defibrillator]')).not.toBeChecked();
@@ -17,7 +17,7 @@ test('galería IA, fichas, filtros y comparación educativa sin cotizaciones fic
 });
 
 test('proveedores referenciados, filtros y navegación por teclado',async({page})=>{
-  await enter(page);await page.locator('[data-view-link=tecnologia]').click();await page.locator('#tech-tab-dispositivos').press('ArrowRight');await expect(page.locator('#tech-tab-proveedores')).toHaveAttribute('aria-selected','true');await expect(page.locator('.provider-card')).toHaveCount(4);await page.locator('[data-provider-filter=terapia]').click();await expect(page.locator('.provider-card')).toHaveCount(1);await expect(page.locator('.provider-card')).toContainText('B. Braun');await expect(page.locator('.provider-card a')).toHaveAttribute('href',/bbraun\.es/);await expect(page.locator('#tech-panel-proveedores')).toContainText('no acredita registro sanitario');
+  await enter(page);await page.locator('[data-view-link=tecnologia]').click();await page.locator('#tech-tab-dispositivos').press('ArrowRight');await expect(page.locator('#tech-tab-proveedores')).toHaveAttribute('aria-selected','true');await expect(page.locator('.provider-card')).toHaveCount(8);await page.locator('[data-provider-filter=terapia]').click();await expect(page.locator('.provider-card')).toHaveCount(2);await expect(page.locator('#provider-list')).toContainText('B. Braun');await expect(page.locator('#provider-list')).toContainText('CAIRE');await expect(page.locator('.provider-card a').first()).toHaveAttribute('href',/bbraun\.es/);await expect(page.locator('#tech-panel-proveedores')).toContainText('no acredita registro sanitario');
 });
 
 test('canales guiados, menú oficial 113, emergencia directa y descarga de contactos',async({page})=>{

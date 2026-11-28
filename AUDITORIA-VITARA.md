@@ -1,3 +1,24 @@
+## 2026-11-27 · ADN coherente, retirada de calculadora y gestiones personales
+
+### Cambios
+
+- Se reescriben las seis relaciones educativas del ADN: A/complementariedad y copia, T/transcripción ADN-ARN, C/metilación y regulación, G/secuencia y variantes, desoxirribosa/estructura y estabilidad ADN-ARN, fosfato/continuidad y reparación. Se retiran botones al catálogo de medicamentos y alusiones a stock de las fichas; lectura complementaria al glosario NHGRI. Se mantienen GLB, seis mallas, colores, giro, ampliación y controles.
+- Eliminado `abastecimiento.js`, su carga y estilos. Ya no existe «¿Alcanza para esta semana?» para ninguna experiencia.
+- Nueva `gestion-personal.js` + CSS: Mi próxima gestión, visible después de la guía de Inicio para las tres experiencias. Cuatro gestiones predefinidas, canal oficial/consultas, fecha futura, guardado local explícito, hasta ocho registros, bloqueo de duplicados, estado manual, borrado e ICS importable. Campos libres clínicos inexistentes. No envía POST de participación/solicitudes, no sincroniza con Google, no crea citas ni notificaciones desde VITARA. El calendario importado aplica avisos según sus ajustes. Fechas locales flotantes, UID aleatorio con alternativa compatible con LAN HTTP y líneas ICS plegadas a 75 octetos UTF-8.
+- Privacidad identifica las gestiones; el borrado general incluye su clave `vitara.*`. Compartidas dentro del mismo perfil del navegador, no entre cuentas/dispositivos. Errores de guardado se muestran; estados no acreditan atención. El borrado local no elimina copias importadas al calendario.
+- Galería de 4 a 8 tipos: pulsioxímetro, electrocardiógrafo, autoclave de vapor y concentrador de oxígeno; cuatro ilustraciones IA genéricas nuevas, fichas, filtros y comparación. Referencias de fabricantes de 4 a 8: Nonin, GE HealthCare, Tuttnauer y CAIRE añadidos. Páginas oficiales leídas; fuentes detalladas en `assets/devices/README.md`. No se verifica representación, registro sanitario, soporte ni disponibilidad en Perú ni se vinculan las imágenes a modelos comerciales.
+- Guion, tarjeta, README y documentación vigentes sustituyen la resta por la nueva gestión personal; caso de Solicitudes ahora se completa manualmente. Se mantiene Daniela a cargo del código/demo, tiempos objetivo y límites. PDF regenerados: 19 páginas y 1 página, texto comprobado.
+
+### Verificación y límites
+
+- Pruebas dirigidas: **21/21**, `/tmp/vitara-gestiones-adn.log`. Incluyen calendario, persistencia, estado manual/borrado, duplicados, límite, fecha, almacenamiento bloqueado/corrupto, contenido hostil, ausencia de POST, ADN coherente, imágenes/fabricantes, tres experiencias y móvil.
+- Suite completa: **77/78**, 10,7 min, `/tmp/vitara-adn-gestiones-completa.log`. Falló `ecosistema.spec.js:149` con `THREE.WebGLProgram Shader Error 0 / 1282`, en los quirófanos originales. Repetición aislada **1/1 aprobada**, `/tmp/vitara-adn-gestiones-modelos-repeticion.log`. No se declara corregida la intermitencia GPU por pasar la repetición. La primera invocación CI no inició por el antiguo preview en puerto 3000; se detuvo ese preview y se ejecutó la tanda completa con puerto libre. El nuevo preview permanece en 3001.
+- Servicios **34**, seguridad **102**, activos **67 + 25 texturas SHA-256**, build y diff-check aprobados. No se reejecutó PostgreSQL ni OAuth real; no se certifica despliegue, siete dispositivos físicos o importación del ICS en todos los calendarios.
+- Revisadas capturas de gestiones escritorio/móvil y ficha de autoclave. Ancho móvil 390 px sin desbordamiento. Capturas intermedias en `.arena/` no versionadas.
+- La herramienta busca facilitar continuidad de gestiones administrativas. No hay validación con beneficiarios ni impacto en acceso a salud medido: no prometer que el recordatorio evita abandonos o mejora resultados clínicos sin evaluación.
+
+---
+
 ## 2026-11-27 · Reparto de exposición: Daniela demuestra y explica el código
 
 Ajuste solicitado por Daniela, únicamente editorial:
