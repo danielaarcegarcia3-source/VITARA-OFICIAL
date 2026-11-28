@@ -154,24 +154,15 @@
   }
   toggle.addEventListener("click", () => expandAll(!allModules()));
   expandAll(allModules());
-  const more = document.createElement("details");
-  more.className = "home-more";
-  more.innerHTML =
-    "<summary>Más experiencias y contexto del proyecto <span>+</span></summary>";
+  // Las experiencias originales permanecen visibles: no ocultar modelos ni colores.
   const hero = $("#home-hero");
-  for (const child of [...home.children])
-    if (child !== hero && !child.classList.contains("welcome-bar"))
-      more.append(child);
-  const pulse = hero.querySelector(".pulse-stack");
-  if (pulse) more.append(pulse);
   const guide = document.createElement("section");
   guide.className = "guided-home";
   guide.setAttribute("aria-label", "Elige una de tres áreas");
   guide.innerHTML =
     '<div class="guided-heading"><div><p class="eyebrow">TRES ÁREAS / PASO A PASO</p><h2>¿Qué necesitas hacer hoy?</h2><p id="guided-profile-note"></p></div><label>Tu experiencia<select id="guided-role"><option value="CIU">Ciudadanía</option><option value="POSTA">Personal de posta o salud</option><option value="AGC">Gestión</option></select></label></div><div class="guided-area-grid"></div><section id="guided-subcategories" hidden aria-live="polite"></section><section class="guided-priority" id="guided-priority"></section>';
   hero.after(guide);
-  guide.after(more);
-  more.open = allModules();
+  home.append(guide);
   function openArea(id) {
     const area = areas.find((a) => a.id === id);
     if (!area) return;
@@ -265,7 +256,7 @@
   const googleLabel=text=>googleButton.querySelector('span').textContent=text;
   googleButton.onclick = () => {
     if(!googleConfigured){googleStatus.textContent='Google aún necesita activación en este servidor. Puedes entrar ahora con «Explorar sin conectar una cuenta». No se verificará ni guardará tu correo.';$('#access-status').textContent='Conexión con Google pendiente de configuración del propietario.';return;}
-    if(!$('#access-name').reportValidity() || !$('#access-email').reportValidity())return;
+
     sessionStorage.setItem('vitara.access.alias',$('#access-name').value.trim());
     location.assign('/api/google/start');
   };

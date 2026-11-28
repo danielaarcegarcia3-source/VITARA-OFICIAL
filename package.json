@@ -14,7 +14,9 @@
     "test:services": "node scripts/test-services.mjs",
     "test:security": "node scripts/test-security.mjs",
     "test:firewall": "node scripts/test-security.mjs",
-    "test:postgres": "node scripts/test-postgres.mjs"
+    "test:postgres": "node scripts/test-postgres.mjs",
+    "configure:google": "node scripts/configure-google.mjs",
+    "start:local": "node --env-file=.env.local server.mjs"
   },
   "dependencies": {
     "pg": "^8.23.1",

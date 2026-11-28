@@ -50,7 +50,7 @@ try {
   check(csp.includes("object-src 'none'"),true,'objetos bloqueados');
   check(/script-src[^;]*'sha256-/.test(csp),true,'scripts inline con hashes');
   check(/script-src[^;]*'unsafe-inline'/.test(csp),false,'no scripts inline arbitrarios');
-  for (const file of ['/data/participacion.json','/data/solicitudes.json','/solicitudes.json','/server.mjs','/server-services.mjs','/package.json','/firebase.json','/CONFIGURACION-VITARA.md','/.git/HEAD','/.env','/scripts/test-security.mjs','/build/index.html']) {
+  for (const file of ['/data/participacion.json','/data/solicitudes.json','/solicitudes.json','/server.mjs','/server-services.mjs','/package.json','/firebase.json','/CONFIGURACION-VITARA.md','/.git/HEAD','/.env','/.env.local','/scripts/configure-google.mjs','/scripts/test-security.mjs','/build/index.html']) {
     check([403,404].includes((await api(file)).status),true,`no servir ${file}`);
   }
   for (const route of ['/api/solicitudes','/api/admin/usuarios','/api/exportar-backup']) check((await api(route)).status,401,'operación privada');

@@ -92,7 +92,7 @@ test("movimiento reducido pausa vídeo, permite activarlo expresamente y encuadr
     })
     .toBeGreaterThan(0);
   await page.locator("#access-visitor").click();
-  await page.locator(".home-more summary").first().click();
+  await expect(page.locator(".home-more")).toHaveCount(0);
   const image = page.locator(".journey-art img");
   await image.scrollIntoViewIfNeeded();
   await expect(image).toBeVisible();

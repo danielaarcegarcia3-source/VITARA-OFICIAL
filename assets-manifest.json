@@ -104,7 +104,7 @@
     "ambientAudio": "MUSICADEFONDO.mp4"
   },
   "unassignedTextures": [],
-  "notes": "Activos nuevos recuperados de origin/main, commit 49dbae0. El archivo visitaVR es un quirófano Charité, no una habitación de hospitalización. Las texturas listadas como embebidas coinciden byte por byte con sus originales sueltos.",
+  "notes": "Activos nuevos recuperados de origin/main, commit 49dbae0. Vídeo de acceso actualizado con el archivo subido por el propietario en 364638c (20 732 215 bytes); mismo blob, nombre público VIDEOBANNER.mp4. El archivo visitaVR es un quirófano Charité, no una habitación de hospitalización. Las texturas listadas como embebidas coinciden byte por byte con sus originales sueltos.",
   "territories": {
     "peru": {
       "url": "assets/geo/peru_departamental_simple.geojson",

@@ -1,3 +1,5 @@
+> **Actualización:** «Continuar con Google» inicia OAuth sin exigir escribir primero nombre o correo: Google es quien elige/verifica la cuenta. Al volver se puede confirmar el usuario y autorizar la sincronización. **No hay credenciales OAuth reales en este entorno: la integración no está activada.** Un cliente de Google debe ser emitido dentro de un proyecto cuyo titular acepte la configuración y el consentimiento. No se pueden generar IDs/secrets válidos al azar ni sustituirlos por credenciales de otro propietario.
+
 # Conectar Gmail con VITARA
 
 El acceso ya tiene usuario, correo y botón con el símbolo multicolor de Google, sin modo de concurso ni correos ficticios en la interfaz. El vídeo original vuelve a reproducirse. El backend OAuth está preparado, pero **Google no está activado automáticamente**. Se necesita una aplicación OAuth propia del equipo. No basta escribir una dirección `gmail.com`; VITARA no consulta buzones ni inventa que una dirección existe.
@@ -44,3 +46,13 @@ Las cookies de Arena y las de Render pertenecen a dominios distintos. Si el serv
 - Los flujos, límites y verificadores PKCE viven en memoria, no en Neon. Reiniciar o dormir el servicio durante una autorización puede obligar a reintentar. Esta versión está diseñada para una instancia; varias réplicas necesitarían compartir el almacenamiento de flujos y límites.
 - Con consentimiento, el perfil se conserva con `emailVerified`, `identityProvider` y `googleSub` privado. Este último no se devuelve en la API de perfiles. El acceso posterior del dispositivo sigue usando su token de participación, que ya tenía retención y eliminación; volver a autenticar Google permite recuperar la misma cuenta y rotar ese token.
 - La verificación de correo no prueba que el dispositivo sea seguro, ni acredita identidad legal o institucional. No se garantiza disponibilidad del proveedor. Cerrar sesión local no cierra la sesión general del navegador en Google y no borra el perfil remoto; Participación permite eliminarlo.
+
+## Importador privado opcional para desarrollo local
+
+Si ya creaste el **cliente web** en Google Cloud, descarga su JSON a una carpeta privada fuera del repositorio. No lo adjuntes al chat ni lo subas a Git. El importador verifica formato, tipo web y coincidencia del callback, no llama a Google ni certifica que el secreto siga siendo válido:
+
+```sh
+npm run configure:google -- /ruta/privada/cliente-web.json https://vitara-oficial.onrender.com
+```
+
+Crea `.env.local`, excluido de Git, permisos 0600, sin imprimir los valores y sin sobrescribir archivos existentes. `npm run start:local` lo carga. Para pruebas de retorno local configura un cliente/callback `http://localhost:3000/api/google/callback` y usa `http://localhost:3000` como origen. Si se importa el dominio Render, la autorización se trasladará a Render, que debe tener los mismos valores privados en Environment. `npm start` en Render sigue tomando las variables del alojamiento; el importador no modifica Render ni sustituye la creación del proyecto de Google. El JSON fuente sigue siendo responsabilidad del titular y debe mantenerse fuera de Git.

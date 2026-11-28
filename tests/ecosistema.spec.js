@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { statSync } from 'node:fs';
 // Recorridos de regresión en modo expandido; la nueva navegación inicial se prueba aparte.
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('vitara.navigation.all', 'true')); });
 
@@ -223,6 +224,6 @@ test('inventario completo, miniaturas reales y streaming parcial del video', asy
   const partial = await request.get('/VIDEOBANNER.mp4', { headers: { Range: 'bytes=0-1023' } });
   expect(partial.status()).toBe(206);
   expect((await partial.body()).length).toBe(1024);
-  expect(partial.headers()['content-range']).toBe('bytes 0-1023/34526219');
+  expect(partial.headers()['content-range']).toBe(`bytes 0-1023/${statSync(new URL('../VIDEOBANNER.mp4', import.meta.url)).size}`);
   expect((await request.get('/VIDEOBANNER.mp4', { headers: { Range: 'bytes=999999999-' } })).status()).toBe(416);
 });
