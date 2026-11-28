@@ -1,3 +1,15 @@
+## 2026-11-27 · Reparto de exposición: Daniela demuestra y explica el código
+
+Ajuste solicitado por Daniela, únicamente editorial:
+
+- Daniela asume control de pantalla, demostración de principio a fin, vocabulario técnico y preguntas de código. Dharma mantiene el diálogo principal con ella, articulando problema, utilidad, interpretación y cierre.
+- Zoe conserva 55 s y Rafael 45 s en tres relevos cada uno, ahora con frases sencillas y ensayadas, sin improvisación, preguntas sorpresa ni clics a su cargo. Rafael conserva revisión de pruebas/documentación, sin explicación de arquitectura.
+- Público explora en paralelo desde sus cuentas, sin envío simultáneo obligatorio ni esperar a que todos completen una tarea. El caso proyectado lo envía Daniela en vivo: Guantes de examen — ensayo, 6 cajas, alias Equipo VITARA. Ella muestra panel, respuesta y recuperación. La participación física que exija la organización se coordina por separado y no se declara realizada.
+- Se mantienen apertura Perú/INEI/Chávez, reflexión exacta, tiempo objetivo de 15 min y límites de privacidad, Google, stock y almacenamiento. Alternativa sin cuenta si la integración no se probó.
+- Guion y tarjeta coherentes, PDF regenerados (19 páginas y 1 página); extracción de contenido, comprobaciones de reparto y revisión visual de tarjeta satisfactorias. `git diff --check` aprobado. No cambia el software ni se repiten sus pruebas; los resultados de la revisión anterior no son una nueva ejecución.
+
+---
+
 ## 2026-11-27 · Bienvenida completa y diálogo centrado en Perú
 
 - Causas corregidas: `vitara:google-ready` cerraba la intro al resolver la sesión; movimiento reducido usaba 250 ms al inicio y 500 ms al repetir. Ahora la identidad prepara campos sin descartar la bienvenida y el temporizador común de 9 s arranca en el siguiente fotograma. Se conserva salto explícito, repetición, ensamblaje de partículas y video original. Movimiento reducido mantiene su representación estática, no fuerza animaciones.
