@@ -1,3 +1,11 @@
+## Ajuste puntual · experiencia elegida en el inicio de sesión
+
+Se vuelve visible el selector «¿Desde qué experiencia nos visitas?» con Ciudadanía, Personal de posta o salud y Gestión, debajo del bloque de Google. Se reutilizan los códigos y prioridades existentes; no se añaden cargos ni permisos. Google completa nombre/correo verificados, pero no infiere profesión. La elección se conserva en sessionStorage durante el retorno al mismo dominio y se limpia al entrar; el perfil local recuerda la experiencia para la siguiente visita. Si se inicia OAuth desde otro dominio, la elección puede hacerse de nuevo al volver al sitio público (sessionStorage no se comparte entre dominios). Sigue siendo modificable dentro del portal. No se cambia OAuth ni se afirma una prueba real del proveedor.
+
+**Validación de este ajuste:** 15/15 dirigidas (cuatro nuevas para los tres perfiles y autocompletado/retorno simulado de Google/móvil, cinco de experiencia guiada y seis OAuth). Se comprueba prioridad real y rechazo 401 del listado administrativo para los tres perfiles. Sintaxis, build y diff-check aprobados. La suite completa anterior del ADN fue 65/65; no se repitió toda la suite para este ajuste del selector.
+
+---
+
 ## Actualización · ADN ampliado, giratorio y componentes coherentes
 
 El propietario aprobó el inicio restaurado y pidió solo ampliar la presencia del ADN, conservando título, colores, modelos inferiores y ampliación. Se mantiene ese alcance: sin cambios en OAuth, backend, credenciales ni datos.

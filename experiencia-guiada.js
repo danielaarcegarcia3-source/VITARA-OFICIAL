@@ -282,7 +282,7 @@
         googleStatus.textContent =
           "Cuenta verificada por Google: " +
           data.identity.email +
-          ". Confirma tu usuario y decide si deseas sincronizar. Puedes cambiar tu experiencia dentro del portal.";
+          ". Confirma tu usuario, elige tu experiencia y decide si deseas sincronizar.";
       }
       const result = new URLSearchParams(location.search).get("google");
       if (result && result !== "conectado")

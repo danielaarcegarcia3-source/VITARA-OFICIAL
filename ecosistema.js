@@ -25,7 +25,8 @@
 
     $('#access-sync').checked = !!V.store.get('vitara.participant.token', '');
     $('#access-email').required = $('#access-sync').checked;
-    $('#access-role').value = profile?.rol && ['CIU', 'POSTA', 'AGC'].includes(profile.rol) ? profile.rol : 'CIU';
+    const savedRole = sessionStorage.getItem('vitara.access.role') || profile?.rol;
+    $('#access-role').value = ['CIU', 'POSTA', 'AGC'].includes(savedRole) ? savedRole : 'CIU';
     $('#access-name').focus({ preventScroll: true });syncVideo();
 
   }
@@ -35,7 +36,9 @@
     title.replaceChildren(document.createTextNode(`Bienvenido${profile?.nombre ? ', ' + profile.nombre : ' a VITARA'}`));
 
   }
+  $('#access-role').addEventListener('change', event => sessionStorage.setItem('vitara.access.role', event.target.value));
   function enter() {
+    sessionStorage.removeItem('vitara.access.role');
     access.hidden = true;
     app.inert = false;
     document.body.classList.remove('access-locked');

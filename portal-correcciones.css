@@ -580,3 +580,6 @@ html[data-contraste="alto"]
 }
 @media(prefers-reduced-motion:reduce) { .dna-component-legend button { transition:none; } }
 #home-hero .dna-expanded .stage__foot { color:#b8dacf; }
+#login-card #access-role { width:100%; margin-top:5px; padding:10px 12px; cursor:pointer; }
+#access-role-hint { color:#587365; font-size:11px; line-height:1.6; margin:7px 0 13px; }
+#login-card #access-role:focus-visible { outline:3px solid #91cddd; outline-offset:2px; }
