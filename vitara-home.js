@@ -133,6 +133,26 @@
     resizeObserver: null,
   };
 
+  const STRUCTURE = {
+    adenine: ["Base nitrogenada", "A ↔ T · adenina y timina forman un par complementario."],
+    thymine: ["Base nitrogenada", "T ↔ A · timina y adenina forman un par complementario."],
+    cytosine: ["Base nitrogenada", "C ↔ G · citosina y guanina forman un par complementario."],
+    guanine: ["Base nitrogenada", "G ↔ C · guanina y citosina forman un par complementario."],
+    sugar: ["Esqueleto de la cadena", "Desoxirribosa + fosfato · forman el soporte de cada hebra."],
+    phosphate: ["Esqueleto de la cadena", "Fosfato + desoxirribosa · conectan los nucleótidos de una hebra."],
+  };
+  function highlightComponent() {
+    for (const mesh of state.meshes) {
+      const selected = mesh.userData.component === state.selected;
+      mesh.material.emissiveIntensity = state.selected ? (selected ? 0.5 : 0.015) : 0.12;
+      mesh.material.color.set(selected || !state.selected
+        ? (TARGETS.find(t => t.id === mesh.userData.component)?.color || "#9ebec9")
+        : "#a7bec0");
+    }
+    document.querySelectorAll("[data-dna-component]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.dnaComponent === state.selected));
+    });
+  }
   function actualizarPanel(id) {
     const panel = $("#dna-panel");
     const hero = $("#home-hero");
@@ -140,6 +160,7 @@
     const t = TARGETS.find((x) => x.id === id);
     if (!t) return;
     state.selected = id;
+    highlightComponent();
     document
       .querySelectorAll(".dna-target")
       .forEach((b) =>
@@ -151,6 +172,7 @@
         <button class="dna-panel__close" type="button" id="dna-panel-close" aria-label="Cerrar información del componente"><svg class="i i--sm"><use href="#i-close"/></svg></button>
       </div>
       <div class="dna-panel__body">
+        <div class="dna-structure" style="--component-color:${t.color}"><strong>${t.n} / ${t.label}</strong><span>${STRUCTURE[id][0]}</span><p>${STRUCTURE[id][1]}</p><small>El color resaltado corresponde al componente seleccionado en el archivo 3D; no identifica un medicamento. Los puntos son ejemplos de cada tipo de componente, no un único par de bases entre sí.</small></div>
         <div><p class="dna-panel__k">Qué conviene saber</p><p>${t.mechanism}</p></div>
         <div><p class="dna-panel__k">Relación con medicamentos y acceso</p><p>${t.clinical}</p></div>
         <div class="dna-panel__actions"><button class="btn btn--primary btn--sm" type="button" data-dna-go="${t.view}" data-dna-query="${t.query}">${t.link} ↗</button></div><p class="source">${t.source} <a href="https://www.genome.gov/es" target="_blank" rel="noopener noreferrer">NHGRI · información genética ↗</a></p>
@@ -188,6 +210,7 @@
     panel.hidden = true;
     hero.classList.remove("is-panel");
     state.selected = null;
+    highlightComponent();
     document
       .querySelectorAll(".dna-target")
       .forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -272,6 +295,13 @@
             best = { mesh, local };
           }
         }
+      }
+      const button = document.querySelector(`.dna-target[data-target="${topic.id}"]`);
+      if (best && button) {
+        button.dataset.component = best.mesh.userData.component;
+        const names = [];
+        for (let node = best.mesh; node && node !== state.model; node = node.parent) if (node.name) names.unshift(node.name);
+        button.dataset.meshPath = names.join("/");
       }
       return best;
     });
@@ -413,8 +443,11 @@
       iluminar();
       scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 
+      const presentation = new THREE.Group();
+      scene.add(presentation);
+      state.presentation = presentation;
       const pivot = new THREE.Group();
-      scene.add(pivot);
+      presentation.add(pivot);
       state.pivot = pivot;
 
       const cargar = async () => {
@@ -435,6 +468,7 @@
           anchors();
           const caja = new THREE.Box3().setFromObject(contenedor);
           const tam = caja.getSize(new THREE.Vector3());
+          state.dnaSize = tam.clone();
           const radio = Math.max(tam.x, tam.z) * 0.5 + 0.2;
           pivot.add(anillos(8.4, radio));
           state.particles = particulas(8.4, radio * 1.1);
@@ -449,7 +483,7 @@
           );
           base.rotation.x = Math.PI / 2;
           base.position.y = -4.38;
-          scene.add(base);
+          pivot.add(base);
           state.baseRing = base;
         } catch (err) {
           console.warn("[VITARA] No se pudo cargar ADN.", err);
@@ -485,12 +519,38 @@
           rotateSpeed: 1.15,
         });
         canvas.dataset.cargado = "1";
+        // Girar sobre el eje de la hélice, no alejar la cámara hacia sus extremos.
+        state.orbit.controls.autoRotateSpeed = 0;
         state.orbit.controls.rotateSpeed = 1.15;
+        state.reframe?.();
         state.orbit.controls.minPolarAngle = 0.02;
         state.orbit.controls.maxPolarAngle = Math.PI - 0.02;
       };
       cargar();
 
+      state.reframe = () => {
+        if (!state.model || !state.orbit) return;
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
+        const requested = $("#dna-pose")?.value || "auto";
+        const pose = requested === "auto" ? (w / h > 1.55 ? "horizontal" : w > 480 ? "diagonal" : "vertical") : requested;
+        presentation.rotation.z = pose === "horizontal" ? -Math.PI / 2 : pose === "diagonal" ? -Math.PI / 4 : 0;
+        // Caja neutral conservadora para conservar volumen durante la rotación axial.
+        const size = state.dnaSize;
+        const angle = Math.abs(presentation.rotation.z);
+        const width = Math.abs(size.y * Math.sin(angle)) + Math.max(size.x, size.z) * Math.abs(Math.cos(angle));
+        const height = Math.abs(size.y * Math.cos(angle)) + Math.max(size.x, size.z) * Math.abs(Math.sin(angle));
+        const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        const distance = Math.max(height / (2 * tan * 0.86), width / (2 * tan * camera.aspect * 0.88)) + size.z * 0.35;
+        camera.position.set(0, 0, distance);
+        const controls = state.orbit.controls;
+        controls.target.set(0, 0, 0);
+        controls.minDistance = distance * 0.55;
+        controls.maxDistance = distance * 2.2;
+        controls.update();
+        controls.saveState();
+        canvas.dataset.pose = pose;
+      };
       const ajustar = () => {
         const w = stage.clientWidth;
         const h = stage.clientHeight;
@@ -498,19 +558,27 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        state.reframe?.();
       };
       ajustar();
       state.resizeObserver = new ResizeObserver(ajustar);
       state.resizeObserver.observe(stage);
       window.addEventListener("resize", ajustar);
 
-      let t = 0;
+      let t = 0, previousFrame = performance.now();
       const animar = () => {
         state.raf = requestAnimationFrame(animar);
         const reduced =
           matchMedia("(prefers-reduced-motion: reduce)").matches ||
           document.documentElement.dataset.movimiento === "reducido";
-        if (!reduced) t += 0.016;
+        const now = performance.now();
+        const delta = Math.min((now - previousFrame) / 1000, 0.05);
+        previousFrame = now;
+        if (!reduced) t += delta;
+        if (state.ready && state.orbit?.controls.autoRotate && !reduced && !state.hover && !document.hidden && !document.body.classList.contains("access-locked") && canvas.getClientRects().length) {
+          pivot.rotation.y += delta * 0.20;
+        }
+        canvas.dataset.rotation = pivot.rotation.y.toFixed(3);
         // desdoblamiento suave
         state.unzip += (state.unzipTarget - state.unzip) * (reduced ? 1 : 0.08);
         if (state.meshes.length) {
@@ -638,7 +706,8 @@
         state.orbit?.zoom(0.9),
       );
       $("#dna-reset")?.addEventListener("click", () => {
-        state.orbit?.reencuadrar();
+        if (state.pivot) state.pivot.rotation.y = 0;
+        state.reframe?.();
         state.unzipTarget = 0;
         $("#dna-unzip")?.setAttribute("aria-pressed", "false");
         if (state.selected) cerrarPanel();
@@ -656,7 +725,19 @@
     tools.className = "dna-lab-tools";
     tools.innerHTML =
       '<button type="button" id="dna-fullscreen" aria-pressed="false">Ampliar pantalla ⛶</button><button type="button" id="dna-tilt" aria-pressed="false">Órbita vertical</button><button type="button" id="dna-labels" aria-pressed="true">Puntos visibles</button><label>Explorar por capa<select id="dna-layer"><option value="all">Molécula completa</option><option value="bases">Bases A · T · C · G</option><option value="backbone">Azúcar y fosfato</option></select></label>';
-    stage.append(tools);
+    tools.insertAdjacentHTML("afterbegin", '<label>Composición<select id="dna-pose"><option value="auto">Adaptable</option><option value="diagonal">Diagonal</option><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></label>');
+    visual.append(tools);
+    tools.querySelector("#dna-pose").addEventListener("change", () => state.reframe?.());
+    const legend = document.createElement("div");
+    legend.className = "dna-component-legend";
+    legend.setAttribute("role", "group");
+    legend.setAttribute("aria-label", "Componentes del ADN, los mismos colores que en el modelo");
+    legend.innerHTML = TARGETS.map(t => `<button type="button" data-dna-component="${t.id}" aria-pressed="false" aria-controls="dna-panel" style="--component-color:${t.color}"><i aria-hidden="true"></i>${t.n} · ${t.label}</button>`).join("");
+    visual.append(legend);
+    legend.addEventListener("click", e => {
+      const button = e.target.closest("[data-dna-component]");
+      if (button) actualizarPanel(button.dataset.dnaComponent);
+    });
     const hint = document.createElement("p");
     hint.className = "dna-learning-hint";
     hint.innerHTML =
@@ -743,6 +824,7 @@
     });
     tools.querySelector("#dna-layer").addEventListener("change", (event) => {
       const layer = event.target.value;
+      if (state.selected) cerrarPanel();
       state.meshes.forEach((mesh) => {
         mesh.visible =
           layer === "all" ||

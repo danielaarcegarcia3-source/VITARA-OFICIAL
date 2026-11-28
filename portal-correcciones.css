@@ -552,3 +552,31 @@ html[data-contraste="alto"]
 #home-title em.resalta { white-space:normal; display:block; }
 /* Controles de órbita separados de la barra de capas, también cuando esta se envuelve. */
 #home-hero .stage__controls { top:58px; bottom:auto; left:16px; right:auto; z-index:6; flex-wrap:wrap; max-width:calc(100% - 32px); }
+/* ADN con presencia: composición adaptable, controles fuera de la molécula. */
+#home-hero .stage { height:760px; min-height:760px; }
+#home-hero .dna-lab-tools { position:relative; left:auto; right:auto; bottom:auto; grid-column:1; padding:12px; margin:0 10px; gap:8px; flex-wrap:wrap; }
+#home-hero .dna-lab-tools label { margin-left:0; }
+#home-hero .dna-lab-tools label:last-child { margin-left:auto; }
+.dna-component-legend { grid-column:1; display:flex; justify-content:center; flex-wrap:wrap; gap:7px; padding:14px 8px 4px; }
+.dna-component-legend button { display:flex; gap:7px; align-items:center; padding:8px 10px; border:1px solid #bfd4c9; background:#fffdf6; border-radius:22px; font-size:11px; color:#254f49; transition:background .2s,box-shadow .2s; }
+.dna-component-legend i { width:10px; height:10px; border-radius:50%; background:var(--component-color); box-shadow:0 0 0 1px #234d4930; }
+.dna-component-legend button:is(:hover,:focus-visible,[aria-pressed="true"]) { background:color-mix(in srgb,var(--component-color) 35%,#fffdf6); box-shadow:0 3px 0 #234d4915; }
+.dna-structure { border-left:4px solid var(--component-color); padding:12px; background:color-mix(in srgb,var(--component-color) 16%,#fffdf6); border-radius:0 10px 10px 0; margin-bottom:18px; }
+.dna-structure strong,.dna-structure span { display:block; }
+.dna-structure span { font-size:11px; margin-top:5px; color:#486b5b; }
+.dna-structure small { display:block; line-height:1.7; color:#4f6b60; }
+#home-hero.is-panel .dna-panel { grid-column:2; grid-row:1 / span 3; max-height:950px; }
+#home-hero > .home-visual.dna-expanded { overflow:auto; display:grid; grid-template-rows:minmax(250px,1fr) auto auto; height:100dvh; }
+#home-hero .dna-expanded .stage { min-height:0; height:100%; }
+#home-hero .dna-expanded .dna-panel { max-height:calc(100dvh - 32px); }
+@media(min-width:1101px) { #home-hero { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); } }
+@media(max-width:700px) {
+  #home-hero .stage { height:650px; min-height:650px; }
+  #home-hero .dna-lab-tools { margin:0; }
+  #home-hero .dna-lab-tools label { flex-wrap:wrap; }
+  #home-hero.is-panel .dna-panel { grid-column:1; grid-row:auto; margin:12px 0 0; max-height:none; }
+  #home-hero .dna-expanded .stage { min-height:0; height:100%; }
+  #home-hero .dna-expanded .dna-panel { max-height:55dvh; overflow:auto; }
+}
+@media(prefers-reduced-motion:reduce) { .dna-component-legend button { transition:none; } }
+#home-hero .dna-expanded .stage__foot { color:#b8dacf; }

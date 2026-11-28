@@ -1,3 +1,17 @@
+## Actualización · ADN ampliado, giratorio y componentes coherentes
+
+El propietario aprobó el inicio restaurado y pidió solo ampliar la presencia del ADN, conservando título, colores, modelos inferiores y ampliación. Se mantiene ese alcance: sin cambios en OAuth, backend, credenciales ni datos.
+
+- Columna del modelo más ancha y lienzo de 760 px en escritorio (650 px móvil), sin reintroducir marco. Composición adaptable: diagonal de 45° en escritorio, vertical cuando el lienzo es estrecho, horizontal si su relación ancho/alto supera 1,55. Selector manual Diagonal/Vertical/Horizontal más Adaptable. La cámara se reencuadra según la composición y la relación del lienzo, también al ampliar/restaurar. No se altera el GLB, no se deforma ni se sustituye por una ilustración.
+- Grupo de presentación separado del giro axial: auto-rotación del modelo sobre su eje longitudinal, independiente de la composición. Se detiene al pasar el puntero, pausar, ocultar la pestaña o usar movimiento reducido. Arrastre/teclado y zoom conservados. Giro ajustado al tiempo entre fotogramas. La órbita vertical sigue disponible.
+- Barra inferior y nueva leyenda quedan fuera del lienzo para no tapar extremos. Se conserva ampliación nativa/alternativa, Escape y recorrido de foco. Reencuadrar mantiene la composición elegida y cierra la separación de hebras.
+- Seis componentes con el mismo color entre malla, marcador, leyenda y ficha. Seleccionar resalta las mallas de ese tipo y neutraliza los demás colores; cerrar restaura los colores. A↔T, C↔G, desoxirribosa y fosfato se explican según su función estructural. Se aclara que los seis puntos son ejemplos distintos del tipo de componente, **no necesariamente un único par de bases entre los puntos** ni un análisis atómico certificado. Se preservan fuentes y límites clínicos.
+- Las anclas continúan en vértices reales. Para verificarlas se expone la ruta de nombres de nodos original (las mallas internas pueden llamarse Object_9, etc.; la identidad procede del ancestro Adenine_/Thymine_/Cytosine_/Guanine_/Deoxyribose_Sugar/Phosphate_). Cambiar a otra capa cierra la ficha para no dejar seleccionada una parte invisible.
+
+**Validación:** tres nuevas pruebas: aumento de extensión horizontal de las anclas en diagonal respecto a vertical, selector/reencuadre/ampliación/regreso/zoom; seis rutas del GLB y correspondencia de fichas/colores/capas; giro real, pausa, movimiento reducido y móvil sin desborde. Dirigidas iniciales 8/8 y nuevas 3/3. **Suite completa final 65/65 aprobada en 8,7 minutos**, incluidos errores de consola y modelos quirúrgicos (sin ocultar mensajes). Inventario 63 activos y 25 hashes de texturas y build aprobados. Capturas locales inspeccionadas de diagonal, componente seleccionado y horizontal ampliado. No se ha verificado despliegue remoto ni Google real durante esta revisión.
+
+---
+
 ## Revisión actual · restauración visual y acceso Google primero
 
 - Se consultó `origin/main` sin cambiar de rama: commit de subida del propietario `364638c`, archivo `redpandacompress_FuturesInstitute_pindown.io_1795840235.mp4` de 20 732 215 bytes. Su blob `7db0951c9836333dc53e168e3461cd8aa95d6266` se incorpora como `VIDEOBANNER.mp4`; el MP4 anterior queda en el historial. No se han traído cambios ajenos de main. Reproducción, pausa y movimiento reducido comprobados con el nuevo archivo.
