@@ -1,7 +1,7 @@
 # VITARA · Guion de exposición y demostración
 
 **Duración: 15:00, incluyendo clics, carga y participación de visitantes.**
-**Daniela Arce + Dharma Valle:** llevan la exposición y la demostración. **Zoe Cabrera:** 45 segundos. **Rafael Carbajal:** 55 segundos, Verification & Validation y documentación.
+**Daniela Arce + Dharma Valle:** llevan la exposición y la demostración. **Zoe Cabrera:** 55 segundos. **Rafael Carbajal:** 45 segundos, Verification & Validation y documentación.
 
 > Este documento está contrastado con la rúbrica adjunta (5 criterios, 0–4 cada uno, máximo 20), la consigna y el código de esta rama. El PDF «Documentación técnica Vitara» contiene funciones aspiracionales: no debe leerse como evidencia de implementación. La actualización técnica está en [DOCUMENTACION-DEMO-VIGENTE.md](DOCUMENTACION-DEMO-VIGENTE.md). No se ha certificado aquí el despliegue ni el acceso real con Google. Ensayar con cronómetro y ajustar silencios, no acelerar el discurso para rellenar.
 
@@ -24,12 +24,12 @@
 | 04:50–05:40 | Dharma | Buscador → preparación de consulta |
 | 05:40–06:30 | Daniela | Directorio nacional y diferencia entre referencia y confirmación |
 | 06:30–07:20 | Dharma | Tablero regional y una interacción, sin recitar todos los indicadores |
-| 07:20–08:05 | Zoe | Público y accesibilidad: adultos mayores + texto grande |
-| 08:05–09:00 | Dharma | Gestión: ejemplo semanal 4 → 10 → faltan 6 |
+| 07:20–08:15 | Zoe | Público y accesibilidad: adultos mayores + texto grande |
+| 08:15–09:00 | Dharma | Gestión: ejemplo semanal 4 → 10 → faltan 6 |
 | 09:00–10:00 | Daniela | Visitantes envían sus consultas y conservan códigos |
 | 10:00–11:00 | Dharma ↔ Daniela | Una consulta aparece en el panel, respuesta y seguimiento del visitante |
-| 11:00–11:55 | Rafael | Verification, Validation y documentación/evidencias |
-| 11:55–13:00 | Dharma | Resultados medidos, procesamiento, persistencia, seguridad y alternativa local |
+| 11:00–11:45 | Rafael | Verification, Validation y documentación/evidencias |
+| 11:45–13:00 | Dharma | Resultados medidos, procesamiento, persistencia, seguridad y alternativa local |
 | 13:00–14:00 | Daniela | Beneficios esperados y qué mediríamos con usuarios |
 | 14:00–14:40 | Dharma | Límites y mejoras, sin promesas clínicas |
 | 14:40–15:00 | Daniela | Cierre |
@@ -42,17 +42,19 @@ Los espacios de la demo incluyen acciones y esperas. No se debe hablar encima de
 
 ### Daniela · 00:00–00:55
 
-> “Health is a human right, not a privilege for those who can afford it.”
+> «La injusticia social mata a gran escala».
 >
-> La salud es un derecho humano, no un privilegio para quienes pueden pagarlo.
+> [Pausa de tres segundos. Mirar al jurado; no leer la fuente en voz alta.]
 >
-> [Pausa de dos segundos. La frase en español es traducción propia.]
+> Es una conclusión de la Comisión sobre Determinantes Sociales de la Salud, retomada por la OMS en 2025.
 >
-> Lo recordó el director general de la OMS. Pero entre reconocer un derecho y poder ejercerlo, todavía hay una distancia.
+> Nos obliga a mirar más allá de la enfermedad: a pensar en las condiciones en las que una persona busca ayuda, los recursos que tiene y la información que logra encontrar.
 >
-> Una persona puede conocer el nombre de su medicamento y aun así no saber dónde consultar, qué información está actualizada o cómo pedir una confirmación antes de desplazarse. Esa incertidumbre también cuesta tiempo y dinero.
+> Porque un derecho pierde fuerza cuando ejercerlo depende de saber dónde buscar, a quién preguntar o qué dato creer.
+>
+> De esa distancia —entre necesitar orientación y encontrar una respuesta confiable— nace VITARA.
 
-**Fuente de la cita:** intervención de Tedros Adhanom Ghebreyesus ante el Parlamento Europeo, 20/11/2018, «The right to health». Usar la cita completa de arriba; no atribuir al autor las reflexiones que siguen. [1](https://www.who.int/director-general/speeches/detail/the-right-to-health)
+**Fuente de la cita:** Comisión de la OMS sobre Determinantes Sociales de la Salud (2008), citada textualmente en la nota oficial de la OMS del 06/05/2025, «Las inequidades en materia de salud están acortando vidas en decenas de años». La reflexión posterior es del equipo; la cita no demuestra que VITARA reduzca mortalidad. [1](https://www.who.int/es/news/item/06-05-2025-health-inequities-are-shortening-lives-by-decades)
 
 ### Dharma · 00:55–01:30
 
@@ -150,7 +152,7 @@ Visitante → interfaz web → API de Node.js → almacenamiento privado
 
 **Fuente de estas cifras:** reporte y datos incluidos en la app, `datos-reales-peru.js` y la sección Fuentes. Antes de exponer, abrir el documento regional primario conservado por el equipo y comprobar el corte; no describir el archivo JavaScript como una auditoría oficial independiente.
 
-## 07:20–08:05 · Zoe · Una tarea breve, visible y ensayada
+## 07:20–08:15 · Zoe · Una tarea breve, visible y ensayada
 
 [Quien controla la pantalla abre Comunidad / Bienestar y accesibilidad. Zoe pulsa **Adultos mayores**, activa **Tamaño de texto grande**, y lo desactiva al terminar si el siguiente bloque lo necesita.]
 
@@ -158,19 +160,21 @@ Visitante → interfaz web → API de Node.js → almacenamiento privado
 >
 > Por ejemplo, para adultos mayores destacamos los canales de orientación, el acompañamiento y la lectura ampliable. Al activar texto grande, el cambio se ve en la interfaz. La preferencia queda en este dispositivo; no necesitamos pedir una edad exacta ni deducirla de Google.
 >
+> La selección también se puede cambiar desde el inicio, sin volver a registrarse.
+>
 > Esto facilita la lectura, pero no sustituye una evaluación profesional ni constituye una certificación de accesibilidad.
 
-**Tarjeta de Zoe:** «público → adultos mayores → texto grande → preferencia local». No hablar de arquitectura ni medicamentos. Objetivo: 40–45 s, nunca más de 1 min.
+**Tarjeta de Zoe:** «público → adultos mayores → texto grande → preferencia local». No hablar de arquitectura ni medicamentos. Objetivo: 55 s, incluidos los clics; nunca más de 1 min.
 
-## 08:05–09:00 · Dharma · Gestión y plan semanal simple
+## 08:15–09:00 · Dharma · Gestión y plan semanal simple
 
 [Volver a Inicio. Cambiar experiencia a Gestión. El plan semanal aparece solo aquí. Introducir **Guantes de examen / Cajas / Tengo 4 / Usaré 10**. Pulsar «Ver si alcanza».]
 
-> Esta herramienta está reservada a la experiencia Gestión para no pedirle a un ciudadano datos de un almacén que no conoce.
+> Esta herramienta aparece solo en Gestión. El cálculo es sencillo: tengo cuatro cajas y preveo usar diez en siete días; faltarían seis.
 >
-> El cálculo es sencillo: tengo cuatro cajas, preveo usar diez durante los próximos siete días; por tanto, **faltarían seis cajas**. Son datos de ensayo introducidos por nosotros, no existencias consultadas a un hospital.
+> Son datos de ensayo, no stock consultado a un hospital. Al preparar la consulta se conservan cantidad y unidad. Después revisamos la sede y confirmamos el envío.
 >
-> Ahora preparamos la consulta por esas seis cajas. El formulario conserva la cantidad y la unidad. Elegimos una sede de referencia y confirmamos. No estamos comprando, transfiriendo ni reservando materiales: estamos registrando una necesidad que el operador podrá responder.
+> No estamos comprando ni reservando materiales: registramos una necesidad para que el operador la responda.
 
 [Mostrar la preparación; no describirla como una optimización de cadena de suministro. Si sobra tiempo, enviar este caso como una consulta del equipo y anotar su código.]
 
@@ -210,19 +214,19 @@ Visitante → interfaz web → API de Node.js → almacenamiento privado
 
 # 4 · Panel, resultados y presentación técnica · 11:00–13:00
 
-## Rafael · 11:00–11:55 · Verification & Validation y documentación
+## Rafael · 11:00–11:45 · Verification & Validation y documentación
 
 [Mostrar una sola evidencia guardada de pruebas de la versión final y la tabla de documentación, no ejecutar una suite de ocho minutos. Sustituir la cifra por el resultado final real si se desea mencionarla.]
 
-> Distinguimos dos preguntas. **Verification:** ¿construimos correctamente el sistema? Lo revisamos con pruebas de formularios, permisos, persistencia, concurrencia y comunicación entre portal y panel.
+> Distinguimos dos preguntas. **Verification:** ¿construimos correctamente el sistema? Probamos formularios, permisos, persistencia y conexión entre el portal y el panel.
 >
-> **Validation:** ¿resuelve una necesidad útil para sus usuarios? La demostración de hoy comprueba un flujo funcional, pero todavía falta evaluarlo con beneficiarios reales.
+> **Validation:** ¿es útil para sus usuarios? Hoy demostramos un flujo funcional; falta evaluarlo con beneficiarios reales.
 >
-> Nuestra evidencia es reproducible y corresponde a esta versión. La documentación identifica fuentes, arquitectura, pruebas y límites. No confundimos clientes automatizados con dispositivos físicos ni una solicitud respondida con atención recibida. Así evitamos presentar como validado algo que todavía no hemos comprobado.
+> La documentación corresponde a esta versión y registra fuentes, arquitectura, pruebas y límites. No confundimos clientes automatizados con dispositivos físicos ni una respuesta con atención recibida. Presentamos evidencia de lo comprobado, no promesas.
 
-**Tarjeta de Rafael:** «Verification = construir bien; Validation = utilidad real; evidencia de esta versión; límites». Unas 105 palabras, objetivo 50–55 s. No necesita memorizar los nombres de todos los archivos.
+**Tarjeta de Rafael:** «Verification = construir bien; Validation = utilidad real; evidencia de esta versión; límites». Unas 80 palabras, objetivo 45 s. No necesita memorizar los nombres de todos los archivos.
 
-## Dharma · 11:55–13:00 · Resultado y continuidad
+## Dharma · 11:45–13:00 · Resultado y continuidad
 
 [Mostrar los incrementos reales de solicitudes/estados del panel. Mantener correo/lista de perfiles privados fuera de la proyección.]
 
@@ -341,7 +345,7 @@ Rúbrica no otorga puntos automáticamente por cantidad de pruebas o pantallas. 
 
 ## Fuentes y lectura de respaldo
 
-1. OMS / Tedros, «The right to health», 20/11/2018: https://www.who.int/director-general/speeches/detail/the-right-to-health
+1. OMS, «Las inequidades en materia de salud están acortando vidas en decenas de años», 06/05/2025; cita de la Comisión de 2008: https://www.who.int/es/news/item/06-05-2025-health-inequities-are-shortening-lives-by-decades
 2. INEI, «38,1% de la población con algún problema de salud acudió a un establecimiento en busca de atención», T1-2025: https://www.gob.pe/institucion/inei/noticias/1192559-38-1-de-la-poblacion-con-algun-problema-de-salud-acudio-a-un-establecimiento-en-busca-de-atencion
 3. «Rubrica_para_Code_Battle (1).pdf», 1 página, entregado por el equipo: cinco criterios, máximo 20 puntos por jurado.
 4. «Consigna Oficial Code Battle — Concurso final 2026», entregada por el equipo: demostración pública/local, privacidad, costo cero, pruebas y exposición de cuatro integrantes.

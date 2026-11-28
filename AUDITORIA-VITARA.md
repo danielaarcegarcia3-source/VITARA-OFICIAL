@@ -1,3 +1,9 @@
+## Ajuste editorial del guion
+
+A petición del equipo: Zoe pasa a 55 s (07:20–08:15) y Rafael a 45 s (11:00–11:45). Se ajustan los tramos adyacentes de Dharma y se acortan sus ejemplos y el texto de Rafael sin cambiar el total de 15 minutos. Apertura reemplazada por «La injusticia social mata a gran escala», conclusión de la Comisión OMS de 2008 citada en una nota oficial en español del 06/05/2025; se distingue de la reflexión propia del equipo. PDF completo, tarjeta de una página y fuentes editables regenerados y comprobados. Solo documentos: no cambia código ni se repiten pruebas del software.
+
+---
+
 ## Actualización · plan semanal solo Gestión, orientación y exposición
 
 Petición del propietario: explicar/simplificar la calculadora, fijarla a una experiencia, retirar «Tu ruta», conservar especialización por experiencia/público y preparar una exposición con Daniela/Dharma al frente, Rafael V&V/documentación ≤1 minuto y Zoe web ≤1 minuto.
