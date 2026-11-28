@@ -40,37 +40,29 @@ Los espacios de la demo incluyen acciones y esperas. No se debe hablar encima de
 
 # 1 · Problemática y propósito · 00:00–02:00
 
-### Daniela · 00:00–00:55
+### Daniela · 00:00–01:20
 
-> «La injusticia social mata a gran escala».
+> «La preocupación máxima del hombre debe ser el hombre mismo».
 >
-> [Pausa de tres segundos. Mirar al jurado; no leer la fuente en voz alta.]
+> Lo expresó el doctor Ignacio Chávez. Y, sin embargo, según la Organización Mundial de la Salud, en 2023 unos **4600 millones de personas no estaban totalmente cubiertas por los servicios de salud esenciales**.
 >
-> Es una conclusión de la Comisión sobre Determinantes Sociales de la Salud, retomada por la OMS en 2025.
+> [Pausa breve. Mirar al jurado.]
 >
-> Nos obliga a mirar más allá de la enfermedad: a pensar en las condiciones en las que una persona busca ayuda, los recursos que tiene y la información que logra encontrar.
+> De poco sirve que existan respuestas, si quienes las necesitan no pueden encontrarlas; de poco sirve que existan recursos, si no logramos hacerlos llegar. Porque el verdadero valor de la salud no está únicamente en lo que tenemos, sino en que nadie quede desconectado de aquello que necesita.
 >
-> Porque un derecho pierde fuerza cuando ejercerlo depende de saber dónde buscar, a quién preguntar o qué dato creer.
->
-> De esa distancia —entre necesitar orientación y encontrar una respuesta confiable— nace VITARA.
+> Esa reflexión es el punto de partida de VITARA: conectar información confiable con una forma concreta de consultar y dar seguimiento.
 
-**Fuente de la cita:** Comisión de la OMS sobre Determinantes Sociales de la Salud (2008), citada textualmente en la nota oficial de la OMS del 06/05/2025, «Las inequidades en materia de salud están acortando vidas en decenas de años». La reflexión posterior es del equipo; la cita no demuestra que VITARA reduzca mortalidad. [1](https://www.who.int/es/news/item/06-05-2025-health-inequities-are-shortening-lives-by-decades)
+**Fuentes de apertura:** la frase es un extracto de palabras de Ignacio Chávez citadas en «Humanismo y medicina» por Ruy Pérez Tamayo, publicado por la Academia Mexicana de Ciencias. La reflexión que comienza «De poco sirve» es del equipo, no de Chávez. [2](https://comunicacion.amc.edu.mx/wordpress2019/comunicados/humanismo-y-medicina)
 
-### Dharma · 00:55–01:30
+El dato de 4600 millones corresponde a **cobertura incompleta de servicios esenciales en 2023**, según la ficha de la OMS publicada el 05/12/2025; no significa ausencia absoluta de atención ni es una cifra nacional del Perú. No sustituirlo por «4600 millones nunca reciben atención». [1](https://www.who.int/es/news-room/fact-sheets/detail/universal-health-coverage-(uhc))
 
-> En el primer trimestre de 2025, el INEI informó que el **38,1 % de las personas con algún problema de salud acudió a un establecimiento en busca de atención**.
+### Dharma · 01:20–02:00
+
+> En el Perú, el INEI informó que, en el primer trimestre de 2025, el **38,1 % de las personas con algún problema de salud acudió a un establecimiento en busca de atención**. No significa que el resto no recibiera ningún tipo de atención.
 >
-> No significa que el resto no recibiera ningún tipo de atención, ni que una sola causa explique esa cifra. Sí nos obliga a preguntarnos cómo facilitar la búsqueda y la orientación.
->
-> Nuestro foco son las personas y sus familias, el personal de salud y quienes organizan recursos: necesitan información comprensible y una forma de comunicar necesidades.
+> Nuestra propuesta se centra en personas y familias, personal de salud y gestores. Se vincula principalmente con el **ODS 3, Salud y bienestar**; y, de forma complementaria, con el ODS 9, por la infraestructura digital, y el ODS 10, por la accesibilidad de la información.
 
-**Fuente:** INEI, ENAHO, enero–marzo 2025, noticia de junio de 2025. El indicador incluye lugares de consulta como farmacias o boticas; no presentarlo como «solo hospitales». No convertir 61,9 % en «personas abandonadas por el sistema» ni atribuirlo a monopolios o a falta de Internet sin otra evidencia. [1](https://www.gob.pe/institucion/inei/noticias/1192559-38-1-de-la-poblacion-con-algun-problema-de-salud-acudio-a-un-establecimiento-en-busca-de-atencion)
-
-### Daniela · 01:30–02:00
-
-> Por eso creamos **VITARA**. Nuestro objetivo es conectar información con un siguiente paso verificable: buscar un recurso, revisar sus límites y registrar una consulta que pueda seguirse.
->
-> Aportamos al **ODS 3, Salud y bienestar**. La infraestructura digital nos conecta con el ODS 9, y una información más accesible, con el ODS 10. No prestamos atención médica: organizamos orientación y comunicación alrededor del acceso a recursos.
+**Fuente:** INEI, ENAHO, enero–marzo 2025, noticia de junio de 2025. El indicador incluye lugares de consulta como farmacias o boticas; no presentarlo como «solo hospitales». No convertir 61,9 % en personas sin ningún tipo de atención ni atribuirlo a una causa específica sin otra evidencia. https://www.gob.pe/institucion/inei/noticias/1192559-38-1-de-la-poblacion-con-algun-problema-de-salud-acudio-a-un-establecimiento-en-busca-de-atencion
 
 ---
 
@@ -80,11 +72,13 @@ Los espacios de la demo incluyen acciones y esperas. No se debe hablar encima de
 
 [Mostrar Inicio, sin recorrer todo el menú.]
 
-> VITARA tiene dos espacios conectados: el portal que utiliza el visitante y un panel privado para el operador.
+> VITARA tiene dos espacios conectados: el portal del visitante y un panel privado para el operador.
 >
-> El visitante elige Ciudadanía, Personal de posta o salud, o Gestión. Esa elección prioriza el contenido; **no acredita un cargo ni abre la administración**. También puede elegir para quién busca orientación: niñas y niños con acompañamiento, jóvenes, adultos o adultos mayores. No necesitamos su fecha de nacimiento.
+> En el **frontend**, lo que ve el usuario, usamos **HTML** para estructurar el contenido, **CSS** para el diseño adaptable y **JavaScript** para las interacciones. La biblioteca **Three.js** permite representar y manipular los modelos 3D.
 >
-> El ADN y los modelos permiten explorar conceptos y espacios de forma educativa. Pero la función central no termina en mirar: una necesidad puede convertirse en una consulta con recurso, cantidad, sede de referencia y código de seguimiento.
+> El usuario elige Ciudadanía, Personal de salud o Gestión. Esa selección prioriza el contenido, pero no otorga permisos administrativos. También puede elegir el público al que dirige la orientación, sin compartir una fecha de nacimiento.
+>
+> El objetivo no es solo mostrar información: es convertir una necesidad en una consulta con seguimiento.
 
 ### Daniela · 03:00–04:00
 
@@ -100,11 +94,15 @@ Visitante → interfaz web → API de Node.js → almacenamiento privado
                  respuesta → consulta con código privado
 ```
 
-> La interfaz está hecha con HTML, CSS y JavaScript; Three.js permite los modelos 3D. Node.js valida y procesa las solicitudes. En la modalidad pública configurada usamos PostgreSQL; la alternativa local puede funcionar con archivos JSON privados, sin esa conexión externa.
+> En el **backend**, usamos **Node.js**, que ejecuta JavaScript en el servidor. Allí se validan los datos y se controlan los permisos.
 >
-> El servidor avisa de los cambios mediante SSE, y el panel recupera los detalles con una sesión autorizada. Así conectamos los dos entornos sin publicar los datos de una consulta en el canal general de eventos.
+> El navegador se comunica con ese servidor mediante una **API**: rutas que reciben solicitudes y devuelven resultados. Por ejemplo, **POST** envía una nueva consulta y **GET** permite recuperar su estado. Los datos viajan en formato **JSON**.
 >
-> Ahora vamos a demostrar ese recorrido completo, no solamente a describirlo.
+> Para guardar los registros, la modalidad pública configurada utiliza **PostgreSQL**, una base de datos relacional. La alternativa local puede usar archivos JSON privados; no son dos bases sincronizadas.
+>
+> Finalmente, **SSE**, eventos enviados por el servidor, avisa al panel cuando hay cambios. El panel consulta los detalles con autorización, sin publicar el contenido privado en el canal general.
+>
+> Veamos ese circuito funcionando.
 
 **Antes de decir «usamos PostgreSQL»:** comprobar el modo de almacenamiento del despliegue. En Render el servidor exige `DATABASE_URL`; no mostrarla. No decir que JSON y PostgreSQL se sincronizan entre sí. El esquema describe el flujo lógico, no una integración con MINSA.
 
@@ -218,7 +216,7 @@ Visitante → interfaz web → API de Node.js → almacenamiento privado
 
 [Mostrar una sola evidencia guardada de pruebas de la versión final y la tabla de documentación, no ejecutar una suite de ocho minutos. Sustituir la cifra por el resultado final real si se desea mencionarla.]
 
-> Distinguimos dos preguntas. **Verification:** ¿construimos correctamente el sistema? Probamos formularios, permisos, persistencia y conexión entre el portal y el panel.
+> Distinguimos dos preguntas. **Verification:** ¿construimos correctamente el sistema? Usamos Playwright para automatizar recorridos del navegador y pruebas del servidor para revisar permisos y persistencia.
 >
 > **Validation:** ¿es útil para sus usuarios? Hoy demostramos un flujo funcional; falta evaluarlo con beneficiarios reales.
 >
@@ -343,9 +341,29 @@ Rúbrica no otorga puntos automáticamente por cantidad de pruebas o pantallas. 
 - **¿Usaron IA?** Arena se utilizó como apoyo de desarrollo, junto con revisión y pruebas del equipo. El orientador local no se presenta como un médico ni como IA general conectada. No atribuir capacidades de un proveedor no configurado.
 - **¿Es gratis?** La implementación no requiere licencias pagadas; usamos modalidades gratuitas verificadas por el equipo. Los planes externos tienen límites y deben revisarse; la alternativa local no contrata un servicio.
 
+## Vocabulario técnico para dominar, no recitar
+
+| Término | Qué significa aquí | Ejemplo que se puede señalar |
+|---|---|---|
+| HTML | Lenguaje de marcado que estructura el contenido; no es el motor de las interacciones | Formularios, títulos y etiquetas de campos |
+| CSS | Reglas de presentación y adaptación de tamaños | Distribución móvil, colores, hovers y texto legible |
+| JavaScript | Lenguaje de programación de las interacciones; también se ejecuta en servidor mediante Node.js | Filtros, cálculo semanal y envío del formulario |
+| Frontend / backend | Interfaz del navegador / lógica y permisos del servidor | Visitante prepara consulta; servidor la valida y guarda |
+| Three.js | Biblioteca JavaScript para gráficos 3D | Giro y selección de componentes del ADN; no crea automáticamente el GLB |
+| Node.js | Entorno de ejecución, no un lenguaje aparte | Servidor HTTP y rutas de la API |
+| API, POST y GET | Contrato entre interfaz y servidor; POST envía, GET consulta en estos ejemplos | POST /api/solicitudes; GET /api/solicitudes?codigo=... |
+| JSON | Formato de datos; no es un lenguaje de programación ni PostgreSQL | Cuerpo de una petición; archivos privados en modalidad local |
+| PostgreSQL | Base de datos relacional; usa SQL y requiere configuración privada | Persistencia pública con DATABASE_URL, sin mostrar su valor |
+| SSE | Flujo de avisos del servidor al navegador; no es un chat bidireccional | Evento de cambio → panel actualiza sus datos autorizados |
+| Validación y autorización | Datos admisibles / permiso para una operación | Rechazar cantidades inválidas; impedir listar consultas sin sesión |
+| Playwright | Herramienta de automatización del navegador | Pruebas reproducibles de acceso, formularios y panel |
+
+No llamar a HTML/CSS «los tres lenguajes de programación» junto a JavaScript, a Node.js «nuestro lenguaje», ni a SSE WebSocket. El servidor usa HTTP nativo de Node y dependencias como pg; no afirmar que el backend usa Express o Firebase. Un resultado de prueba no implica validación clínica.
+
 ## Fuentes y lectura de respaldo
 
-1. OMS, «Las inequidades en materia de salud están acortando vidas en decenas de años», 06/05/2025; cita de la Comisión de 2008: https://www.who.int/es/news/item/06-05-2025-health-inequities-are-shortening-lives-by-decades
+1. Ignacio Chávez, citado por Ruy Pérez Tamayo en «Humanismo y medicina», Academia Mexicana de Ciencias: https://comunicacion.amc.edu.mx/wordpress2019/comunicados/humanismo-y-medicina
+2. OMS, «Cobertura universal de salud», 05/12/2025; dato de 2023 de 4600 millones sin cobertura completa de servicios esenciales: https://www.who.int/es/news-room/fact-sheets/detail/universal-health-coverage-(uhc)
 2. INEI, «38,1% de la población con algún problema de salud acudió a un establecimiento en busca de atención», T1-2025: https://www.gob.pe/institucion/inei/noticias/1192559-38-1-de-la-poblacion-con-algun-problema-de-salud-acudio-a-un-establecimiento-en-busca-de-atencion
 3. «Rubrica_para_Code_Battle (1).pdf», 1 página, entregado por el equipo: cinco criterios, máximo 20 puntos por jurado.
 4. «Consigna Oficial Code Battle — Concurso final 2026», entregada por el equipo: demostración pública/local, privacidad, costo cero, pruebas y exposición de cuatro integrantes.

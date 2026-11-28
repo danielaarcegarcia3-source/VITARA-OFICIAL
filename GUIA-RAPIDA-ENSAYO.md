@@ -4,8 +4,8 @@
 
 | Reloj | Quién | Acción / idea clave |
 |---|---|---|
-| 00:00–02:00 | Daniela ↔ Dharma | OMS: «La injusticia social mata a gran escala» → INEI 38,1 % T1-2025 → incertidumbre de acceso → ODS 3; 9 y 10 complementarios. |
-| 02:00–04:00 | Daniela ↔ Dharma | Portal → Node/API → almacenamiento → SSE → panel privado → respuesta consultable. Rol público no da administración. |
+| 00:00–02:00 | Daniela ↔ Dharma | Ignacio Chávez → OMS: 4600 millones sin cobertura completa en 2023 → reflexión «De poco sirve» → INEI y ODS. |
+| 02:00–04:00 | Daniela ↔ Dharma | HTML estructura; CSS diseño; JavaScript interacciones; Three.js 3D. Node ejecuta JS; API POST/GET; JSON; PostgreSQL/local; SSE. |
 | 04:00–04:50 | Daniela | Visitantes: entrar sin cuenta, Ciudadanía. Google solo si se probó antes. |
 | 04:50–05:40 | Dharma | Buscar recurso → preparar consulta; fuente y fecha ≠ stock actual. |
 | 05:40–06:30 | Daniela | Mapa: 24 departamentos + Callao; una referencia documentada. |

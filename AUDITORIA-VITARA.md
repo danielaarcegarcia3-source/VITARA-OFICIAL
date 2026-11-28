@@ -1,3 +1,9 @@
+## Ajuste editorial · acceso directo al guion y dominio técnico
+
+El propietario no pudo abrir/descargar los archivos; el guion se proporciona también íntegro en la respuesta de chat para poder copiarlo, sin depender del visor. Se adopta el extracto propuesto de Ignacio Chávez, corroborado en «Humanismo y medicina» de la Academia Mexicana de Ciencias, y se conserva la reflexión propia «De poco sirve…». Se añade el contraste OMS de 4600 millones sin cobertura completa de servicios esenciales en 2023 (no ausencia de toda atención), manteniendo el dato nacional INEI con su alcance. Se amplían frontend/backend, funciones de HTML/CSS/JavaScript/Three.js, Node como entorno, API POST/GET, JSON, PostgreSQL y SSE con ejemplos de código reales, más glosario de defensa. Zoe 55 s, Rafael 45 s y total 15 min conservados. Solo documentos y PDF regenerados; no cambia el software ni se repiten sus pruebas.
+
+---
+
 ## Ajuste editorial del guion
 
 A petición del equipo: Zoe pasa a 55 s (07:20–08:15) y Rafael a 45 s (11:00–11:45). Se ajustan los tramos adyacentes de Dharma y se acortan sus ejemplos y el texto de Rafael sin cambiar el total de 15 minutos. Apertura reemplazada por «La injusticia social mata a gran escala», conclusión de la Comisión OMS de 2008 citada en una nota oficial en español del 06/05/2025; se distingue de la reflexión propia del equipo. PDF completo, tarjeta de una página y fuentes editables regenerados y comprobados. Solo documentos: no cambia código ni se repiten pruebas del software.
