@@ -1,3 +1,11 @@
+## 2026-11-27 · Casillas de Google completadas automáticamente
+
+Se separa la conexión/autocompletado en `google-acceso.js`, independiente del módulo de áreas guiadas. Al recibir la identidad verificada se escriben directamente correo y nombre antes de notificar a otras capas; se conserva un alias elegido, pero no se deja vacío el usuario cuando no se escribió antes de conectar. Si el proveedor no entrega nombre, se propone la parte local de su correo verificado. El retorno que no recupera una cookie válida muestra un diagnóstico explícito, no anuncia una conexión sin datos.
+
+Prueba nueva del recorrido exacto: pulsar Continuar con Google con **ambas casillas vacías**, volver, comprobar ambos valores y recargar, en escritorio y móvil y con áreas guiadas no disponibles. **16/16** OAuth/retorno aprobadas, `/tmp/vitara-google-casillas-final.log`; las siete pruebas de experiencia/intro también aprobaron en la pasada dirigida previa. Build y diff-check aprobados. Proveedor simulado, sin prueba real ni despliegue público certificado. Estos cambios están en la rama de trabajo: la web pública necesita desplegar esta versión.
+
+---
+
 ## 2026-11-27 · Retorno de Google sin perder el acceso
 
 - El retorno OAuth (éxito, cancelación o error) y las recargas del formulario pendiente omiten la bienvenida; se evita el destello de la intro desde el primer render. Las visitas nuevas y la repetición voluntaria mantienen la animación.

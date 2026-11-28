@@ -108,7 +108,7 @@ test('desde otro origen el POST y las cookies reales conservan el borrador sin P
     await expect(page.locator('#google-status')).toContainText('Google verifica');
     await page.locator('#google-connect').click();
     await page.getByRole('link', { name: 'Cancelar autorización de prueba' }).click();
-    await expect(page).toHaveURL(new RegExp(canonical.base.replaceAll('.', '\\.') + '/(?:\\?google=no_conectado)?$'));
+    await expect(page).toHaveURL(new RegExp(canonical.base.replaceAll('.', '\\.') + '/(?:\\?google=no_conectado)?(?:#inicio)?$'));
     await expect(page.locator('#google-status')).toContainText('Conservamos los datos del formulario');
     await fields(page);
     expect(await page.evaluate(() => !!window.VitaraGoogleIdentity)).toBe(false);
@@ -117,4 +117,39 @@ test('desde otro origen el POST y las cookies reales conservan el borrador sin P
     await page.reload(); await fields(page);
     expect(errors).toEqual([]);
   } finally { await preview.dispose(); await canonical.dispose(); }
+});
+
+for (const mobile of [false, true]) {
+  test(`Continuar con Google sin escribir: rellena ambas casillas (${mobile ? 'móvil' : 'escritorio'})`, async ({ page }) => {
+    if (mobile) await page.setViewportSize({ width: 390, height: 844 });
+    let connected = false;
+    await page.route('**/api/google/session', route => route.fulfill({ json: { ok: true, configured: true, identity: connected ? identity : null } }));
+    await page.route('**/api/google/start', async route => {
+      connected = true;
+      await route.fulfill({ status: 303, headers: { location: '/?google=conectado' } });
+    });
+    // El autocompletado tampoco debe depender del módulo de áreas guiadas.
+    await page.route('**/experiencia-guiada.js*', route => route.fulfill({ contentType: 'text/javascript', body: '/* Área opcional no disponible en esta prueba. */' }));
+    await page.goto(server.base);
+    await page.locator('#splash-skip').click();
+    await expect(page.locator('#google-status')).toContainText('Google verifica');
+    await expect(page.locator('#access-name')).toHaveValue('');
+    await expect(page.locator('#access-email')).toHaveValue('');
+    await page.locator('#google-connect').click();
+    await expect(page.locator('#access-name')).toHaveValue(identity.nombre);
+    await expect(page.locator('#access-email')).toHaveValue(identity.email);
+    await expect(page.locator('#access-email')).toHaveAttribute('readonly', '');
+    await expect(page.locator('#login-card')).toBeVisible();
+    await expect(page.locator('#splash')).toBeHidden();
+    await page.reload();
+    await expect(page.locator('#access-name')).toHaveValue(identity.nombre);
+    await expect(page.locator('#access-email')).toHaveValue(identity.email);
+  });
+}
+
+test('retorno sin cookie verificada informa el problema en vez de anunciar conexión', async ({ page }) => {
+  await page.goto(server.base + '/?google=conectado');
+  await expect(page.locator('#google-status')).toContainText('no recuperó la sesión verificada');
+  await expect(page.locator('#access-email')).toHaveValue('');
+  expect(await page.evaluate(() => !!window.VitaraGoogleIdentity)).toBe(false);
 });
